@@ -41,3 +41,7 @@ Thumbs.db
 .vscode/
 *.swp
 *.swo
+
+# Private local schedule maintenance
+/scripts/sync-schedule-from-clear.mjs
+/src/countries/IN/schedules/clear-sync-progress.json
