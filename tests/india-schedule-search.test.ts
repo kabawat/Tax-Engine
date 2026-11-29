@@ -104,6 +104,17 @@ describe('searchIndiaSchedule and paginateIndiaSchedule', () => {
     }
   });
 
+  it('treats an empty chapter as no chapter filter', () => {
+    expect(searchIndiaSchedule({ chapter: '', limit: 10 }).total).toBe(13445);
+    expect(searchIndiaSchedule({ chapter: '  ', limit: 10 }).total).toBe(13445);
+  });
+
+  it('finds SAC codes by a short prefix when kind is not set', () => {
+    expect(searchIndiaSchedule({ code: '99' }).total).toBe(568);
+    expect(searchIndiaSchedule({ code: '998' }).total).toBe(241);
+    expect(searchIndiaSchedule({ code: '998', kind: 'SAC' }).total).toBe(241);
+  });
+
   it('filters by HSN chapter', () => {
     const ch01 = searchIndiaSchedule({ chapter: '01', limit: 100 });
     expect(ch01.total).toBeGreaterThan(0);

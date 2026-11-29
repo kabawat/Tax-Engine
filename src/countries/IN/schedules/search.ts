@@ -81,6 +81,7 @@ class BoundedResults {
 }
 
 function narrowedDefaultEntries(code: string, chapter: string, kind: IndiaScheduleSearchOptions['kind']): Iterable<IndiaScheduleEntry> | undefined {
+  if (kind === undefined && !chapter && code.length > 0 && code.length < 4) return undefined;
   const hsnPrefix = chapter || (code.length >= 2 ? code.slice(0, 2) : '');
   const shardIds: string[] = [];
   if (hsnPrefix && (kind === undefined || kind === 'HSN') && /^\d{2}$/.test(hsnPrefix)) shardIds.push(`hsn-${hsnPrefix}`);
@@ -99,7 +100,7 @@ export function searchIndiaSchedule(options: IndiaScheduleSearchOptions = {}): P
   const tokens = query ? query.split(/\s+/).filter(Boolean) : [];
   const code = options.code?.trim().replace(/\s+/g, '') ?? '';
   const description = options.description?.trim().toLowerCase() ?? '';
-  const chapter = options.chapter?.trim().padStart(2, '0') ?? '';
+  const chapter = options.chapter?.trim() ? options.chapter.trim().padStart(2, '0') : '';
   const rawPage = Number(options.page); const page = Number.isFinite(rawPage) && rawPage > 0 ? Math.floor(rawPage) : 1;
   const rawLimit = Number(options.limit); const unbounded = rawLimit === 0 || rawLimit === Infinity;
   const limit = !unbounded && Number.isFinite(rawLimit) && rawLimit > 0 ? Math.floor(rawLimit) : 20;

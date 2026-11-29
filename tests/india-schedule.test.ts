@@ -124,6 +124,49 @@ describe('India schedule index', () => {
     expect(resolveScheduleEntry('01012100', 'HSN', '2025-09-22', index)?.ratePercent).toBe(5);
   });
 
+  it('resolves the current rate from a custom Map with oldest-first rateHistory', () => {
+    const schedule = new Map([
+      [
+        scheduleLookupKey('HSN', '8401'),
+        {
+          code: '8401',
+          kind: 'HSN' as const,
+          rateHistory: [
+            {
+              ratePercent: 18,
+              taxability: IndiaTaxability.TAXABLE,
+              effectiveFrom: '2017-07-01',
+              effectiveTo: '2025-09-21',
+            },
+            {
+              ratePercent: 5,
+              taxability: IndiaTaxability.TAXABLE,
+              effectiveFrom: '2025-09-22',
+              effectiveTo: null,
+            },
+          ],
+        },
+      ],
+    ]);
+    expect(resolveScheduleEntry('8401', 'HSN', '2025-09-21', schedule)?.ratePercent).toBe(18);
+    expect(resolveScheduleEntry('8401', 'HSN', '2026-11-23', schedule)?.ratePercent).toBe(5);
+
+    const tax = new Tax('IN', { stateCodeSource: 'STATE', schedule });
+    const result = tax.calculate({
+      seller: { state: 'KA', gstin: KA_GSTIN },
+      buyer: { state: 'MH', gstin: MH_GSTIN },
+      items: [{
+        type: 'PRODUCT',
+        hsn: '8401',
+        amount: { amount: 1000, currency: 'INR' },
+        quantity: 1,
+        pricingMode: PricingMode.EXCLUSIVE,
+      }],
+      calculationDate: '2026-11-23',
+    });
+    expect(result.totalTax.amount).toBe(50);
+  });
+
   it('does not inherit parent rate when child entry exists but date misses', () => {
     const index = buildScheduleIndex([
       {
