@@ -95,7 +95,7 @@ function pickRatePeriod(
     return undefined;
   }
 
-  const period = findEffectiveRatePeriod(entry.rateHistory, calculationDate);
+  const period = findEffectiveRatePeriod(sortedRateHistoryDesc(entry.rateHistory), calculationDate);
   return period === undefined ? undefined : toResolvedEntry(entry, period);
 }
 
