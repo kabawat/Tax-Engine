@@ -75,6 +75,16 @@ export function resolveIndiaParty(
     }
 
     if (providedState === undefined) {
+      if (role === 'buyer' && party.customerType === 'EXPORT') {
+        return withOptionalFields(
+          {
+            state: 'OTH',
+            gstRegistered: false,
+            stateSource: Source.STATE,
+          },
+          party,
+        );
+      }
       reject(`${role} requires gstin or state when stateCodeSource is GSTIN`, {
         field: role,
       });
@@ -91,6 +101,16 @@ export function resolveIndiaParty(
   }
 
   if (providedState === undefined) {
+    if (role === 'buyer' && party.customerType === 'EXPORT') {
+      return withOptionalFields(
+        {
+          state: 'OTH',
+          gstRegistered: false,
+          stateSource: Source.STATE,
+        },
+        party,
+      );
+    }
     reject(`${role}.state is required when stateCodeSource is STATE`, {
       field: `${role}.state`,
     });

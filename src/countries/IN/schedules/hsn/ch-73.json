@@ -3047,18 +3047,12 @@
         },
         {
             "code": "7317",
-            "description": "Animal shoe nails",
+            "description": "NAILS, TACKS, DRAWING PINS, CORRUGATED NAILS, STAPLES (OTHER THAN THOSE OF HEADING 8305) AND SIMILAR ARTICLES, OF IRON OR STEEL, WHETHER OR NOT WITH HEADS OF OTHER MATERIAL, BUT EXCLUDING SUCH ARTICLES WITH HEADS OF COPPER",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
-                },
-                {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]

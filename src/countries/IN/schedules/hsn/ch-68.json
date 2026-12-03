@@ -41,31 +41,43 @@
         },
         {
             "code": "6802",
-            "description": "Statues, statuettes, pedestals; high or low reliefs, crosses, figures of animals, bowls, vases, cups, cachou boxes, writing sets, ashtrays, paper weights, artificial fruit and foliage, etc.; other ornamental goods essentially of stone",
+            "description": "WORKED MONUMENTAL OR BUILDING STONE (EXCEPT SLATE) AND ARTICLES THEREOF, OTHER THAN GOODS OF HEADING 6801; MOSAIC CUBES AND THE LIKE, OF NATURAL STONE",
             "rateHistory": [
-                {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2017-09-21"
-                },
-                {
-                    "ratePercent": 12,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-09-22",
-                    "effectiveTo": "2017-11-14"
-                },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "WORKED_STONE_GENERAL",
+                    "description": "Worked monumental or building stone (marble, granite tiles, slabs)",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "id": "HANDICRAFT_STONE_STATUES",
+                    "description": "Handicraft stone statues, statuettes, pedestals, bowls and inlay work",
+                    "condition": "classification=HANDICRAFT_STONE",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -1763,19 +1775,57 @@
         },
         {
             "code": "6815",
-            "description": "Fly ash bricks or fly ash aggregate with 90 per cent. or more fly ash content; Fly ash blocks",
+            "description": "ARTICLES OF STONE OR OF OTHER MINERAL SUBSTANCES (INCLUDING CARBON FIBRES, ARTICLES OF CARBON FIBRES AND ARTICLES OF PEAT), NOT ELSEWHERE SPECIFIED OR INCLUDED",
             "rateHistory": [
-                {
-                    "ratePercent": 18,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2022-03-31"
-                },
                 {
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2022-04-01",
+                    "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "FLY_ASH_BRICKS_WITH_ITC",
+                    "description": "Fly ash bricks / aggregates / blocks (with ITC scheme)",
+                    "isDefault": true,
+                    "notificationRef": "14/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "FLY_ASH_BRICKS_NO_ITC",
+                    "description": "Fly ash bricks / blocks (composition 6% without ITC)",
+                    "condition": "classification=BRICKS_NO_ITC",
+                    "notificationRef": "14/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 6,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2022-04-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "ARTICLES_OF_STONE_GENERAL",
+                    "description": "Other articles of stone or mineral substances",
+                    "condition": "classification=STONE_ARTICLES_GENERAL",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },

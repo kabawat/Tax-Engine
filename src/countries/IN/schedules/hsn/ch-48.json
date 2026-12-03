@@ -4007,18 +4007,12 @@
         },
         {
             "code": "4820",
-            "description": "Exercise book, graph book, & laboratory note book and notebooks",
+            "description": "REGISTERS, ACCOUNT BOOKS, NOTE BOOKS, ORDER BOOKS, RECEIPT BOOKS, LETTER PADS, MEMORANDUM PADS, DIARIES AND SIMILAR ARTICLES, EXERCISE BOOKS, BLOTTING-PADS, BINDERS, FOLDERS, FILE COVERS AND OTHER ARTICLES OF STATIONERY, OF PAPER OR PAPERBOARD",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
-                },
-                {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
-                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]

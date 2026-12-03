@@ -1823,19 +1823,7 @@
         },
         {
             "code": "401130",
-            "description": "NEW PNEUMATIC TYRES, OF RUBBER OF A KIND USED ON AIRCRAFT",
-            "rateHistory": [
-                {
-                    "ratePercent": 28,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-07-01",
-                    "effectiveTo": null
-                }
-            ]
-        },
-        {
-            "code": "40113000",
-            "description": "NEW PNEUMATIC TYRES, OF RUBBER OF A KIND USED ON AIRCRAFT",
+            "description": "NEW PNEUMATIC TYRES, OF RUBBER - OF A KIND USED ON AIRCRAFT",
             "rateHistory": [
                 {
                     "ratePercent": 28,
@@ -1844,7 +1832,25 @@
                     "effectiveTo": "2025-09-21"
                 },
                 {
-                    "ratePercent": 18,
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "40113000",
+            "description": "NEW PNEUMATIC TYRES, OF RUBBER - OF A KIND USED ON AIRCRAFT",
+            "rateHistory": [
+                {
+                    "ratePercent": 28,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
@@ -2453,19 +2459,63 @@
         },
         {
             "code": "4014",
-            "description": "Nipples of feeding bottles",
+            "description": "HYGIENIC OR PHARMACEUTICAL ARTICLES (INCLUDING TEATS), OF VULCANISED RUBBER OTHER THAN HARD RUBBER, WITH OR WITHOUT FITTINGS OF HARD RUBBER",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "HYGIENIC_RUBBER_GENERAL",
+                    "description": "Other hygienic or pharmaceutical articles of vulcanised rubber",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "id": "FEEDING_BOTTLE_NIPPLES",
+                    "description": "Nipples of feeding bottles / rubber teats",
+                    "condition": "classification=FEEDING_BOTTLE_NIPPLES",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "CONTRACEPTIVES_EXEMPT",
+                    "description": "Sheath contraceptives (condoms)",
+                    "condition": "classification=CONTRACEPTIVES",
+                    "notificationRef": "10/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 0,
+                            "taxability": "EXEMPT",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -2591,12 +2641,18 @@
         },
         {
             "code": "401511",
-            "description": "ARTICLES OF APPAREL AND CLOTHING ACCESSORIES (INCLUDING GLOVES, MITTENS AND MITTS) FOR ALL PURPOSES, OF VULCANISED RUBBER OTHER THAN HARD RUBBER - GLOVES, MITTENS AND MITTS : SURGICAL",
+            "description": "ARTICLES OF APPAREL AND CLOTHING ACCESSORIES (INCLUDING GLOVES, MITTENS AND MITTS), FOR ALL PURPOSES, OF VULCANISED RUBBER OTHER THAN HARD RUBBER - SURGICAL GLOVES",
             "rateHistory": [
                 {
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -2801,6 +2857,12 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 0,
+                    "taxability": "NIL_RATED",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]

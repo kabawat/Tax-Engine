@@ -1,7 +1,11 @@
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import type { IndiaScheduleEntry, IndiaScheduleRatePeriod } from './index.js';
+import type {
+  IndiaScheduleEntry,
+  IndiaScheduleRatePeriod,
+  IndiaScheduleVariant,
+} from './index.js';
 import { scheduleLookupKey } from './index.js';
 import { sortedRateHistoryDesc } from './rate-history.js';
 import {
@@ -26,10 +30,27 @@ type CompactRate = readonly [
   cessRatePercent?: number | null,
 ];
 
+type CompactVariant = readonly [
+  id: string,
+  description: string,
+  rates: readonly CompactRate[],
+  condition: string | null,
+  notificationRef: string | null,
+  isDefault: 0 | 1,
+];
+
+interface CompactRowMeta {
+  readonly v?: readonly CompactVariant[];
+  readonly a?: 1;
+  readonly r?: string;
+  readonly m?: 1;
+}
+
 type CompactRow = readonly [
   code: string,
   description: string | null,
   rates: readonly CompactRate[],
+  meta?: CompactRowMeta,
 ];
 
 interface CompactShard {
@@ -59,13 +80,29 @@ function inflateRate(rate: CompactRate): IndiaScheduleRatePeriod {
   return withFlags;
 }
 
+function inflateVariant(variant: CompactVariant): IndiaScheduleVariant {
+  const [id, description, rates, condition, notificationRef, isDefault] = variant;
+  return {
+    id,
+    description,
+    rateHistory: sortedRateHistoryDesc(rates.map(inflateRate)),
+    ...(condition !== null ? { condition } : {}),
+    ...(notificationRef !== null ? { notificationRef } : {}),
+    ...(isDefault === 1 ? { isDefault: true } : {}),
+  };
+}
+
 function inflateRow(kind: 'HSN' | 'SAC', row: CompactRow): IndiaScheduleEntry {
-  const [code, description, rates] = row;
+  const [code, description, rates, meta] = row;
   return {
     code,
     kind,
     ...(description !== null ? { description } : {}),
     rateHistory: sortedRateHistoryDesc(rates.map(inflateRate)),
+    ...(meta?.v && meta.v.length > 0 ? { variants: meta.v.map(inflateVariant) } : {}),
+    ...(meta?.a === 1 ? { resolutionStatus: 'AMBIGUOUS' as const } : {}),
+    ...(meta?.r ? { ambiguousReason: meta.r } : {}),
+    ...(meta?.m === 1 ? { hasMixedChildren: true } : {}),
   };
 }
 

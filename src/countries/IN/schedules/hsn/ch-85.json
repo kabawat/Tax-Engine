@@ -1025,18 +1025,12 @@
         },
         {
             "code": "8504",
-            "description": "Charger or charging station for Electrically operated vehicles",
+            "description": "ELECTRICAL TRANSFORMERS, STATIC CONVERTERS (FOR EXAMPLE, RECTIFIERS) AND INDUCTORS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2019-07-31"
-                },
-                {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2019-08-01",
                     "effectiveTo": null
                 }
             ]
@@ -1499,18 +1493,12 @@
         },
         {
             "code": "8506",
-            "description": "High performance batteries for drones and specialised equipment",
+            "description": "PRIMARY CELLS AND PRIMARY BATTERIES",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
-                },
-                {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
-                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -7502,8 +7490,8 @@
             "description": "PRINTED CIRCUITS",
             "rateHistory": [
                 {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
@@ -8015,18 +8003,12 @@
         },
         {
             "code": "8536",
-            "description": "Flight Motion Simulator and its parts",
+            "description": "ELECTRICAL APPARATUS FOR SWITCHING OR PROTECTING ELECTRICAL CIRCUITS, OR FOR MAKING CONNECTIONS TO OR IN ELECTRICAL CIRCUITS (FOR EXAMPLE, SWITCHES, RELAYS, FUSES, SURGE SUPPRESSORS, PLUGS, SOCKETS, LAMP-HOLDERS AND OTHER CONNECTORS, JUNCTION BOXES), FOR A VOLTAGE NOT EXCEEDING 1,000 VOLTS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
-                },
-                {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
-                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]

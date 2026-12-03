@@ -269,24 +269,36 @@
         },
         {
             "code": "94018200",
-            "description": "",
+            "description": "SEATS (OTHER THAN THOSE OF HEADING 9402) - OF CANE, OSIER, BAMBOO OR SIMILAR MATERIALS : OF BAMBOO",
             "rateHistory": [
                 {
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2017-11-14"
+                },
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-11-15",
                     "effectiveTo": null
                 }
             ]
         },
         {
             "code": "94018300",
-            "description": "",
+            "description": "SEATS (OTHER THAN THOSE OF HEADING 9402) - OF CANE, OSIER, BAMBOO OR SIMILAR MATERIALS : OF RATTAN",
             "rateHistory": [
                 {
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2017-11-14"
+                },
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-11-15",
                     "effectiveTo": null
                 }
             ]
@@ -413,8 +425,14 @@
         },
         {
             "code": "9403",
-            "description": "Furniture wholly made of bamboo, cane or rattan",
+            "description": "OTHER FURNITURE AND PARTS THEREOF",
             "rateHistory": [
+                {
+                    "ratePercent": 28,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2017-11-14"
+                },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
@@ -426,6 +444,42 @@
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "FURNITURE_BAMBOO_CANE_RATTAN",
+                    "description": "Furniture wholly made of bamboo, cane or rattan",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-11-15",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "FURNITURE_WOOD_METAL_PLASTIC",
+                    "description": "Other furniture and parts thereof (wood, metal, plastic, office/home furniture)",
+                    "condition": "classification=GENERAL_FURNITURE",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-11-15",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -647,12 +701,18 @@
         },
         {
             "code": "940381",
-            "description": "OTHER FURNITURE AND PARTS THEREOF - FURNITURE OF OTHER MATERIALS, INCLUDING CANE, OSIER, BAMBOO OR SIMILAR MATERIALS: OF BAMBOO OR RATTAN",
+            "description": "OTHER FURNITURE AND PARTS THEREOF - FURNITURE OF OTHER MATERIALS, INCLUDING CANE, OSIER, BAMBOO OR SIMILAR MATERIALS : OF BAMBOO OR RATTAN",
             "rateHistory": [
                 {
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-11-15",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -665,6 +725,12 @@
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-11-15",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -713,25 +779,43 @@
         },
         {
             "code": "9404",
-            "description": "Coir products except coir mattresses",
+            "description": "MATTRESS SUPPORTS; ARTICLES OF BEDDING AND SIMILAR FURNISHING (FOR EXAMPLE, MATTRESSES, QUILTS, EIDERDOWNS, CUSHIONS, POUFFES AND PILLOWS) FITTED WITH SPRINGS OR STUFFED OR INTERNALLY FITTED WITH ANY MATERIAL OR OF CELLULAR RUBBER OR PLASTICS, WHETHER OR NOT COVERED",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2017-09-21"
-                },
-                {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-09-22",
-                    "effectiveTo": "2025-09-21"
-                },
-                {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "MATTRESSES_BEDDING_GENERAL",
+                    "description": "Mattress supports, mattresses, cushions and bedding articles",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "COIR_BEDDING_PRODUCTS",
+                    "description": "Coir products (except coir mattresses) / cotton quilts up to Rs 2500",
+                    "condition": "classification=COIR_PRODUCTS",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -929,25 +1013,43 @@
         },
         {
             "code": "9405",
-            "description": "Hurricane lanterns, Kerosene lamp / pressure lantern, petromax, glass chimney, and parts thereof",
+            "description": "LAMPS AND LIGHTING FITTINGS INCLUDING SEARCHLIGHTS AND SPOTLIGHTS AND PARTS THEREOF, NOT ELSEWHERE SPECIFIED OR INCLUDED; ILLUMINATED SIGNS, ILLUMINATED NAME-PLATES AND THE LIKE",
             "rateHistory": [
-                {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2017-11-14"
-                },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "LAMPS_LIGHTING_GENERAL",
+                    "description": "LED luminaires, chandeliers, searchlights, spotlights and illuminated signs",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-11-15",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "id": "HURRICANE_KEROSENE_LANTERNS",
+                    "description": "Hurricane lanterns, kerosene lamp / pressure lantern, petromax and parts",
+                    "condition": "classification=KEROSENE_LANTERN",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },

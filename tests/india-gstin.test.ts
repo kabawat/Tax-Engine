@@ -63,6 +63,8 @@ describe('GSTIN validate / parse / state', () => {
     expect(resolveIndiaStateCode('7')).toBe('DL');
     expect(resolveIndiaStateCode('gj')).toBe('GJ');
     expect(resolveIndiaStateCode('KA')).toBe('KA');
+    expect(resolveIndiaStateCode('OTH')).toBe('OTH');
+    expect(resolveIndiaStateCode('97')).toBe('OTH');
     expect(resolveIndiaStateCode('')).toBeUndefined();
     expect(resolveIndiaStateCode('XX')).toBeUndefined();
   });

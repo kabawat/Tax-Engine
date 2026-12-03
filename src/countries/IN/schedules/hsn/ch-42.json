@@ -377,19 +377,43 @@
         },
         {
             "code": "420222",
-            "description": "Handicraft- Handbags including pouches and purses; jewellery box",
+            "description": "HANDBAGS, WHETHER OR NOT WITH SHOULDER STRAP, INCLUDING THOSE WITHOUT HANDLE - WITH OUTER SURFACE OF SHEETING OF PLASTICS OR OF TEXTILE MATERIALS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "HANDBAGS_GENERAL",
+                    "description": "Handbags of plastics sheeting or textile materials (general)",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "id": "HANDICRAFT_HANDBAGS",
+                    "description": "Handicraft handbags including pouches and purses",
+                    "condition": "classification=HANDICRAFT",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -467,19 +491,43 @@
         },
         {
             "code": "420229",
-            "description": "Handicraft- Handbags including pouches and purses; jewellery box",
+            "description": "HANDBAGS, WHETHER OR NOT WITH SHOULDER STRAP, INCLUDING THOSE WITHOUT HANDLE - OTHER",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "HANDBAGS_GENERAL",
+                    "description": "Other handbags (general)",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "id": "HANDICRAFT_HANDBAGS",
+                    "description": "Handicraft handbags including pouches and purses",
+                    "condition": "classification=HANDICRAFT",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -557,19 +605,43 @@
         },
         {
             "code": "420232",
-            "description": "Handicraft- Handbags including pouches and purses; jewellery box",
+            "description": "ARTICLES OF A KIND NORMALLY CARRIED IN THE POCKET OR IN THE HANDBAG - WITH OUTER SURFACE OF SHEETING OF PLASTICS OR OF TEXTILE MATERIALS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "POUCHES_PURSES_GENERAL",
+                    "description": "Purses, wallets and pocket articles (general)",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "id": "HANDICRAFT_POUCHES",
+                    "description": "Handicraft pouches, purses and jewellery boxes",
+                    "condition": "classification=HANDICRAFT",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -599,19 +671,43 @@
         },
         {
             "code": "420239",
-            "description": "Handicraft- Handbags including pouches and purses; jewellery box",
+            "description": "ARTICLES OF A KIND NORMALLY CARRIED IN THE POCKET OR IN THE HANDBAG - OTHER",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "POUCHES_PURSES_GENERAL",
+                    "description": "Other pocket/handbag articles (general)",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "id": "HANDICRAFT_POUCHES",
+                    "description": "Handicraft pouches, purses and jewellery boxes",
+                    "condition": "classification=HANDICRAFT",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -677,25 +773,49 @@
         },
         {
             "code": "4203",
-            "description": "Gloves specially designed for use in sports",
+            "description": "ARTICLES OF APPAREL AND CLOTHING ACCESSORIES, OF LEATHER OR OF COMPOSITION LEATHER",
             "rateHistory": [
-                {
-                    "ratePercent": 12,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2017-11-14"
-                },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "LEATHER_APPAREL_GENERAL",
+                    "description": "Articles of apparel, belts and accessories of leather (general)",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "id": "SPORTS_GLOVES_LEATHER",
+                    "description": "Gloves specially designed for use in sports",
+                    "condition": "classification=SPORTS_GLOVES",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },

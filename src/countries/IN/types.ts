@@ -21,6 +21,7 @@ export type IndiaTaxability = (typeof IndiaTaxability)[keyof typeof IndiaTaxabil
 export const IndiaTaxpayerType = {
   REGULAR: 'REGULAR',
   COMPOSITION: 'COMPOSITION',
+  UNREGISTERED: 'UNREGISTERED',
 } as const;
 
 export type IndiaTaxpayerType = (typeof IndiaTaxpayerType)[keyof typeof IndiaTaxpayerType];
@@ -29,6 +30,7 @@ export const IndiaCustomerType = {
   B2B: 'B2B',
   B2C: 'B2C',
   SEZ: 'SEZ',
+  EXPORT: 'EXPORT',
 } as const;
 
 export type IndiaCustomerType = (typeof IndiaCustomerType)[keyof typeof IndiaCustomerType];

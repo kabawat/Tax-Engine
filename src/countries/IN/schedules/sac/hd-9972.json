@@ -5,7 +5,7 @@
     "entries": [
         {
             "code": "997211",
-            "description": "",
+            "description": "RENTAL OR LEASING SERVICES INVOLVING OWN OR LEASED RESIDENTIAL PROPERTY",
             "rateHistory": [
                 {
                     "ratePercent": 18,
@@ -13,11 +13,41 @@
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
+            ],
+            "variants": [
+                {
+                    "id": "RESIDENTIAL_RENT_REGISTERED_RCM",
+                    "description": "Renting of residential dwelling to a registered person",
+                    "isDefault": true,
+                    "notificationRef": "11/2017-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "RESIDENTIAL_RENT_PERSONAL_EXEMPT",
+                    "description": "Services by way of renting of residential dwelling for use as residence",
+                    "condition": "classification=RESIDENTIAL_USE_EXEMPT",
+                    "notificationRef": "12/2017-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 0,
+                            "taxability": "EXEMPT",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
             ]
         },
         {
             "code": "997212",
-            "description": "",
+            "description": "RENTAL OR LEASING SERVICES INVOLVING OWN OR LEASED NON-RESIDENTIAL PROPERTY",
             "rateHistory": [
                 {
                     "ratePercent": 18,
@@ -29,7 +59,7 @@
         },
         {
             "code": "997213",
-            "description": "",
+            "description": "TRADE SERVICES OF BUILDINGS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
@@ -41,7 +71,7 @@
         },
         {
             "code": "997214",
-            "description": "",
+            "description": "TRADE SERVICES OF TIME-SHARE PROPERTIES",
             "rateHistory": [
                 {
                     "ratePercent": 18,
@@ -53,7 +83,7 @@
         },
         {
             "code": "997215",
-            "description": "",
+            "description": "TRADE SERVICES OF VACANT AND SUBDIVIDED LAND",
             "rateHistory": [
                 {
                     "ratePercent": 18,
@@ -65,7 +95,7 @@
         },
         {
             "code": "997221",
-            "description": "",
+            "description": "PROPERTY MANAGEMENT SERVICES ON A FEE OR COMMISSION BASIS OR ON CONTRACT BASIS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
@@ -77,7 +107,7 @@
         },
         {
             "code": "997222",
-            "description": "",
+            "description": "BUILDING SALES ON A FEE OR COMMISSION BASIS OR ON CONTRACT BASIS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
@@ -89,7 +119,7 @@
         },
         {
             "code": "997223",
-            "description": "",
+            "description": "LAND SALES ON A FEE OR COMMISSION BASIS OR ON CONTRACT BASIS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
@@ -101,7 +131,7 @@
         },
         {
             "code": "997224",
-            "description": "",
+            "description": "REAL ESTATE APPRAISAL SERVICES ON A FEE OR COMMISSION BASIS OR ON CONTRACT BASIS",
             "rateHistory": [
                 {
                     "ratePercent": 18,

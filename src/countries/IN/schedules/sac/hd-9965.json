@@ -5,13 +5,63 @@
     "entries": [
         {
             "code": "996511",
-            "description": "ROAD TRANSPORT SERVICES OF GOODS INCLUDING LETTERS, PARCELS, LIVE ANIMALS, HOUSEHOLD & OFFICE FURNITURE, CONTAINERS ETC BY REFRIGERATOR VEHICLES, TRUCKS, TRAILERS, MAN OR ANIMAL DRAWN VEHICLES OR ANY OTHER VEHICLES.",
+            "description": "ROAD TRANSPORT SERVICES OF GOODS INCLUDING LETTERS, PARCELS, LIVE ANIMALS, HOUSEHOLD AND OFFICE FURNITURE, CONTAINERS AND THE LIKE BY REFRIGERATOR VEHICLES, TRUCKS, TRAILERS, MAN OR ANIMAL DRAWN VEHICLES OR ANY OTHER VEHICLES.",
             "rateHistory": [
                 {
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-08-22",
                     "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "GTA_NO_ITC_5",
+                    "description": "Goods Transport Agency (GTA) service without ITC (RCM / Forward Charge 5%)",
+                    "isDefault": true,
+                    "notificationRef": "15/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-08-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "GTA_WITH_ITC_18",
+                    "description": "Goods Transport Agency (GTA) opting to pay GST under Forward Charge with ITC",
+                    "condition": "classification=GTA_WITH_ITC",
+                    "notificationRef": "15/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-08-22",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "GTA_AGRICULTURAL_EXEMPT",
+                    "description": "Transport by road of exempt agricultural produce / relief materials",
+                    "condition": "classification=GTA_EXEMPT",
+                    "notificationRef": "12/2017-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 0,
+                            "taxability": "EXEMPT",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
