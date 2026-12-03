@@ -97,6 +97,42 @@
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
+            ],
+            "variants": [
+                {
+                    "id": "COMMERCIAL_AIRCRAFT_GENERAL",
+                    "description": "Helicopters, aeroplanes and spacecraft (commercial / general)",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "PERSONAL_USE_AIRCRAFT",
+                    "description": "Aircrafts for personal use",
+                    "condition": "classification=PERSONAL_USE_AIRCRAFT",
+                    "notificationRef": "9/2025-CT(R) Sch III",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -173,11 +209,11 @@
         },
         {
             "code": "8803",
-            "description": "",
+            "description": "PARTS OF GOODS OF HEADING 8801 OR 8802",
             "rateHistory": [
                 {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
@@ -185,11 +221,11 @@
         },
         {
             "code": "880310",
-            "description": "",
+            "description": "PARTS OF GOODS OF HEADING 8801 OR 8802 - PROPELLERS AND ROTORS AND PARTS THEREOF",
             "rateHistory": [
                 {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
@@ -209,11 +245,11 @@
         },
         {
             "code": "880320",
-            "description": "",
+            "description": "PARTS OF GOODS OF HEADING 8801 OR 8802 - UNDER-CARRIAGES AND PARTS THEREOF",
             "rateHistory": [
                 {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
@@ -233,11 +269,11 @@
         },
         {
             "code": "880330",
-            "description": "",
+            "description": "PARTS OF GOODS OF HEADING 8801 OR 8802 - OTHER PARTS OF AEROPLANES OR HELICOPTERS",
             "rateHistory": [
                 {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
