@@ -2,12 +2,14 @@ import { ChargeMode, LiabilityParty } from '../../core/country/types.js';
 import { TaxEngineError, TaxEngineErrorCode } from '../../errors/TaxEngineError.js';
 import type { ResolvedIndiaScheduleEntry } from './schedules/index.js';
 import type { ResolvedIndiaParty } from './parties.js';
-import { IndiaTaxpayerType } from './types.js';
+import { IndiaCustomerType, IndiaTaxpayerType } from './types.js';
 
 export interface ChargeDecision {
   readonly chargeMode: ChargeMode;
   readonly liabilityParty: typeof LiabilityParty[keyof typeof LiabilityParty];
   readonly levyTax: boolean;
+  readonly forceInterState?: boolean;
+  readonly reason?: string;
 }
 
 export function resolveChargeMode(options: {
@@ -16,21 +18,49 @@ export function resolveChargeMode(options: {
   readonly schedule: ResolvedIndiaScheduleEntry;
   // Caller/app decides RCM; package does not detect 9(3)/9(4)/9(5)
   readonly reverseCharge?: boolean;
+  // For SEZ / Export zero-rated supplies: IGST paid vs LUT/Bond (default false = LUT)
+  readonly withPaymentOfTax?: boolean;
 }): ChargeDecision {
-  const { seller, buyer, schedule, reverseCharge } = options;
+  const { seller, buyer, schedule, reverseCharge, withPaymentOfTax } = options;
 
   if (seller.taxpayerType === IndiaTaxpayerType.COMPOSITION) {
-    throw new TaxEngineError('Composition scheme supplies are not supported yet', {
-      code: TaxEngineErrorCode.UNSUPPORTED_CASE,
-      details: { taxpayerType: seller.taxpayerType },
-    });
+    return {
+      chargeMode: ChargeMode.FORWARD_CHARGE,
+      liabilityParty: LiabilityParty.NONE,
+      levyTax: false,
+      reason: 'COMPOSITION_SELLER',
+    };
   }
 
-  if (buyer.customerType === 'SEZ') {
-    throw new TaxEngineError('SEZ supplies are not supported yet', {
-      code: TaxEngineErrorCode.UNSUPPORTED_CASE,
-      details: { customerType: buyer.customerType },
-    });
+  if (!seller.gstRegistered && reverseCharge !== true && schedule.reverseCharge !== true) {
+    return {
+      chargeMode: ChargeMode.FORWARD_CHARGE,
+      liabilityParty: LiabilityParty.NONE,
+      levyTax: false,
+      reason: 'UNREGISTERED_SELLER',
+    };
+  }
+
+  if (
+    buyer.customerType === IndiaCustomerType.SEZ
+    || buyer.customerType === IndiaCustomerType.EXPORT
+  ) {
+    if (withPaymentOfTax === true && seller.gstRegistered) {
+      return {
+        chargeMode: ChargeMode.FORWARD_CHARGE,
+        liabilityParty: LiabilityParty.SELLER,
+        levyTax: true,
+        forceInterState: true,
+        reason: 'ZERO_RATED_WITH_IGST',
+      };
+    }
+    return {
+      chargeMode: ChargeMode.FORWARD_CHARGE,
+      liabilityParty: LiabilityParty.NONE,
+      levyTax: false,
+      forceInterState: true,
+      reason: 'ZERO_RATED_LUT',
+    };
   }
 
   // Explicit caller flag, else schedule reverseCharge (backward compatible)

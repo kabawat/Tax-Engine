@@ -131,18 +131,12 @@
         },
         {
             "code": "5702",
-            "description": "Coir mats, matting, floor\ncovering and handloom durries",
+            "description": "CARPETS AND OTHER TEXTILE FLOOR COVERINGS, WOVEN, NOT TUFTED OR FLOCKED, WHETHER OR NOT MADE UP, INCLUDING KELEM, SCHUMACKS, KARAMANIE AND SIMILAR HAND-WOVEN RUGS",
             "rateHistory": [
                 {
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2017-10-12"
-                },
-                {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-10-13",
                     "effectiveTo": "2025-09-21"
                 },
                 {
@@ -150,6 +144,42 @@
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "COIR_HANDLOOM_MATS_DURRIES",
+                    "description": "Coir mats, matting, floor covering and handloom durries",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "WOVEN_CARPETS_MACHINE",
+                    "description": "Carpets and textile floor coverings (other than coir/handloom durries)",
+                    "condition": "classification=CARPETS_OTHER",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -161,6 +191,12 @@
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -1655,6 +1691,12 @@
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -1805,10 +1847,10 @@
         },
         {
             "code": "5705",
-            "description": "Coir mats, matting, floor\ncovering and handloom durries",
+            "description": "OTHER CARPETS AND OTHER TEXTILE FLOOR COVERINGS, WHETHER OR NOT MADE UP",
             "rateHistory": [
                 {
-                    "ratePercent": 5,
+                    "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": "2025-09-21"

@@ -120,16 +120,9 @@ function assertRateHistoryIntegrity(kind, code, history) {
   }
 }
 
-// Compact row: [code, description|null, rates[]]
-function toCompact(entry, kind) {
-  if (!entry || typeof entry.code !== 'string' || !entry.code.trim()) {
-    fail(`Invalid ${kind} entry: missing code`);
-  }
-  const code = entry.code.trim();
-  assertRateHistoryIntegrity(kind, code, entry.rateHistory);
-  /** @type {unknown[]} */
+function encodeRates(history) {
   const rates = [];
-  for (const period of entry.rateHistory) {
+  for (const period of history) {
     /** @type {(string|number|boolean|null)[]} */
     const row = [
       period.ratePercent,
@@ -153,12 +146,85 @@ function toCompact(entry, kind) {
     }
     rates.push(row);
   }
-  const description = normalizeDescription(entry.description);
-  return [code, description ?? null, rates];
+  return rates;
 }
 
-function stableStringify(value) {
-  return JSON.stringify(value);
+function encodeVariant(variant, kind, parentCode) {
+  if (!variant || typeof variant.id !== 'string' || !variant.id.trim()) {
+    fail(`${kind} ${parentCode}: variant id required`);
+  }
+  const desc = normalizeDescription(variant.description);
+  if (!desc) {
+    fail(`${kind} ${parentCode}#${variant.id}: variant description required`);
+  }
+  assertRateHistoryIntegrity(kind, `${parentCode}#${variant.id}`, variant.rateHistory);
+  return [
+    variant.id.trim(),
+    desc,
+    encodeRates(variant.rateHistory),
+    normalizeDescription(variant.condition) ?? null,
+    normalizeDescription(variant.notificationRef) ?? null,
+    variant.isDefault === true ? 1 : 0,
+  ];
+}
+
+// Compact row: [code, description|null, rates[], meta?]
+function toCompact(entry, kind, hasMixedChildren = false) {
+  if (!entry || typeof entry.code !== 'string' || !entry.code.trim()) {
+    fail(`Invalid ${kind} entry: missing code`);
+  }
+  const code = entry.code.trim();
+  assertRateHistoryIntegrity(kind, code, entry.rateHistory);
+  const rates = encodeRates(entry.rateHistory);
+  const description = normalizeDescription(entry.description);
+
+  const meta = {};
+  if (Array.isArray(entry.variants) && entry.variants.length > 0) {
+    meta.v = entry.variants.map((variant) => encodeVariant(variant, kind, code));
+  }
+  if (entry.resolutionStatus === 'AMBIGUOUS') {
+    meta.a = 1;
+  }
+  if (typeof entry.ambiguousReason === 'string' && entry.ambiguousReason.trim()) {
+    meta.r = entry.ambiguousReason.trim();
+  }
+  if (hasMixedChildren) {
+    meta.m = 1;
+  }
+
+  return Object.keys(meta).length > 0
+    ? [code, description ?? null, rates, meta]
+    : [code, description ?? null, rates];
+}
+
+function latestOpenRateSignature(entry) {
+  if (!Array.isArray(entry.rateHistory) || entry.rateHistory.length === 0) return null;
+  const open = entry.rateHistory.find((p) => p.effectiveTo === null);
+  if (!open) return null;
+  return `${open.ratePercent}:${open.taxability}:${open.cessRatePercent ?? 0}`;
+}
+
+function computeMixedChildCodes(entries) {
+  const mixed = new Set();
+  for (const entry of entries) {
+    const code = String(entry.code ?? '').trim();
+    if (code.length >= 8) continue;
+    const parentSig = latestOpenRateSignature(entry);
+    const children = entries.filter((other) => {
+      const otherCode = String(other.code ?? '').trim();
+      return otherCode.length > code.length && otherCode.startsWith(code);
+    });
+    if (children.length === 0) continue;
+    const childSigs = new Set(children.map(latestOpenRateSignature).filter(Boolean));
+    if (
+      childSigs.size > 1 ||
+      (parentSig !== null && childSigs.size === 1 && !childSigs.has(parentSig)) ||
+      children.some((c) => c.resolutionStatus === 'AMBIGUOUS' || (Array.isArray(c.variants) && c.variants.length > 1))
+    ) {
+      mixed.add(code);
+    }
+  }
+  return mixed;
 }
 
 function writeShard(shardId, kind, compactRows) {
@@ -212,9 +278,12 @@ function main() {
     /** @type {unknown[]} */
     const rows = [];
 
+    const mixedCodes = computeMixedChildCodes(chapter.entries);
+
     for (const entry of chapter.entries) {
       sourceRecordCount += 1;
-      const compact = toCompact(entry, 'HSN');
+      const entryCode = String(entry.code ?? '').trim();
+      const compact = toCompact(entry, 'HSN', mixedCodes.has(entryCode));
       const code = /** @type {string} */ (compact[0]);
       if (code.slice(0, 2) !== chapterId && code.length >= 2) {
         if (!code.startsWith(chapterId)) {
@@ -226,7 +295,7 @@ function main() {
       const key = `HSN:${code}`;
       const existing = byKey.get(key);
       if (existing) {
-        if (stableStringify(existing.compact) === stableStringify(compact)) {
+        if (JSON.stringify(existing.compact) === JSON.stringify(compact)) {
           duplicateIdentical += 1;
           continue;
         }
@@ -270,9 +339,12 @@ function main() {
     /** @type {unknown[]} */
     const rows = [];
 
+    const mixedCodes = computeMixedChildCodes(headingFile.entries);
+
     for (const entry of headingFile.entries) {
       sourceRecordCount += 1;
-      const compact = toCompact(entry, 'SAC');
+      const entryCode = String(entry.code ?? '').trim();
+      const compact = toCompact(entry, 'SAC', mixedCodes.has(entryCode));
       const code = /** @type {string} */ (compact[0]);
       if (!code.startsWith(headingId)) {
         fail(`${fileName}: SAC ${code} does not belong to heading ${headingId}`);
@@ -280,7 +352,7 @@ function main() {
       const key = `SAC:${code}`;
       const existing = byKey.get(key);
       if (existing) {
-        if (stableStringify(existing.compact) === stableStringify(compact)) {
+        if (JSON.stringify(existing.compact) === JSON.stringify(compact)) {
           duplicateIdentical += 1;
           continue;
         }

@@ -701,25 +701,43 @@
         },
         {
             "code": "6909",
-            "description": "Pots, jars and similar articles of a kind used for the conveyance and packing of goods of ceramic",
+            "description": "CERAMIC WARES FOR LABORATORY, CHEMICAL OR OTHER TECHNICAL USES; CERAMIC TROUGHS, TUBS AND SIMILAR RECEPTACLES OF A KIND USED IN AGRICULTURE; CERAMIC POTS, JARS AND SIMILAR ARTICLES OF A KIND USED FOR THE CONVEYANCE OR PACKING OF GOODS",
             "rateHistory": [
-                {
-                    "ratePercent": 12,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-09-22",
-                    "effectiveTo": "2017-11-14"
-                },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "CERAMIC_TECHNICAL_WARES",
+                    "description": "Ceramic wares for laboratory, chemical or technical uses",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-11-15",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "id": "CERAMIC_POTS_JARS",
+                    "description": "Ceramic pots, jars and articles used for conveyance/packing",
+                    "condition": "classification=CERAMIC_POTS_JARS",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -1187,6 +1205,12 @@
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-09-22",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -1217,6 +1241,12 @@
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-09-22",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]

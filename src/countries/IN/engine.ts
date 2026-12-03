@@ -29,15 +29,23 @@ import {
   type PlaceOfSupplyRule,
 } from './place-of-supply/index.js';
 import {
-  resolveScheduleEntry,
+  applyConditionalIndiaTaxRules,
+  DEFAULT_INDIA_CONDITIONAL_RULES,
+  ruleUsesUnitAmount,
+  type IndiaConditionalRule,
+  type IndiaConditionalTaxAttributes,
+} from './schedules/conditional-rules.js';
+import {
+  resolveIndiaScheduleOutcome,
   type IndiaScheduleIndex,
   type IndiaScheduleEntry,
+  type ResolvedIndiaScheduleEntry,
 } from './schedules/index.js';
 import { INDIA_FULL_SCHEDULE_INDEX } from './schedules/full.js';
 import { assertResolvedIndiaRate } from './validate-gst-rate.js';
 import { selectIndiaTaxHeads, withIndiaCessHead } from './tax-heads.js';
 import { carriesGstHeads, isNilExemptOrNonGst } from './taxability.js';
-import { IndiaTaxability } from './types.js';
+import { IndiaCustomerType, IndiaTaxability } from './types.js';
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -193,6 +201,7 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
   private readonly discountMode: DiscountMode | undefined;
   private readonly schedule: IndiaScheduleIndex | readonly IndiaScheduleEntry[];
   private readonly placeOfSupplyRules: readonly PlaceOfSupplyRule[];
+  private readonly conditionalRules: readonly IndiaConditionalRule[];
 
   constructor(config: IndiaTaxConfig = {}) {
     this.stateCodeSource = config.stateCodeSource ?? StateCodeSource.STATE;
@@ -201,6 +210,7 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
     this.placeOfSupplyRules =
       config.placeOfSupplyRules ??
       createDefaultPlaceOfSupplyRules(config.serviceFamilyRules);
+    this.conditionalRules = config.conditionalRules ?? DEFAULT_INDIA_CONDITIONAL_RULES;
   }
 
   calculate(input: IndiaTaxInput): TaxOutcome {
@@ -268,34 +278,150 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
     index: number,
   ): TaxOutcome {
     const { code, kind } = resolveCodeKind(item, index);
-    const resolved = resolveScheduleEntry(
+    const outcome = resolveIndiaScheduleOutcome(
       code,
       kind,
       input.calculationDate,
       this.schedule,
+      {
+        ...(item.variantId !== undefined ? { variantId: item.variantId } : {}),
+        ...(item.attributes?.classification !== undefined
+          ? { classification: item.attributes.classification }
+          : {}),
+      },
     );
-    if (resolved === undefined) {
+
+    let resolvedForConditional: ResolvedIndiaScheduleEntry | undefined = outcome.resolved;
+    let derivedUnitAmountForAmbiguous = item.attributes?.unitAmount;
+
+    if (outcome.status === 'UNRESOLVED') {
       throw new TaxEngineError(`No India GST schedule entry for ${kind} ${code}`, {
         code: TaxEngineErrorCode.NO_RULE_FOUND,
-        details: { kind, code, calculationDate: input.calculationDate, itemIndex: index },
+        details: {
+          kind,
+          code,
+          calculationDate: input.calculationDate,
+          reason: outcome.reason,
+          itemIndex: index,
+        },
       });
     }
-    const schedule = assertResolvedIndiaRate(resolved, {
+
+    if (outcome.status === 'AMBIGUOUS') {
+      const targetCode = outcome.matchedCode ?? code;
+      if (
+        derivedUnitAmountForAmbiguous === undefined
+        && ruleUsesUnitAmount(kind, targetCode, input.calculationDate, this.conditionalRules)
+      ) {
+        const perUnit = item.quantity > 0 ? item.amount.amount / item.quantity : item.amount.amount;
+        const firstVariantRate = outcome.variants[0]?.ratePercent ?? 0;
+        derivedUnitAmountForAmbiguous =
+          item.pricingMode === PricingMode.INCLUSIVE && firstVariantRate > 0
+            ? roundAmount((perUnit * 100) / (100 + firstVariantRate))
+            : roundAmount(perUnit);
+      }
+
+      const testAttributes: IndiaConditionalTaxAttributes | undefined =
+        derivedUnitAmountForAmbiguous !== undefined || item.attributes !== undefined
+          ? {
+              ...item.attributes,
+              ...(derivedUnitAmountForAmbiguous !== undefined
+                ? { unitAmount: derivedUnitAmountForAmbiguous }
+                : {}),
+            }
+          : undefined;
+
+      if (testAttributes && outcome.variants[0]) {
+        const first = outcome.variants[0];
+        const candidateBase: ResolvedIndiaScheduleEntry = {
+          code: targetCode,
+          kind,
+          description: first.description,
+          ratePercent: first.ratePercent,
+          taxability: first.taxability,
+          effectiveFrom: first.effectiveFrom,
+          effectiveTo: first.effectiveTo,
+        };
+        const condMatch = applyConditionalIndiaTaxRules({
+          resolved: candidateBase,
+          calculationDate: input.calculationDate,
+          attributes: testAttributes,
+          rules: this.conditionalRules,
+        });
+        if (condMatch.appliedRuleId !== undefined) {
+          resolvedForConditional = condMatch;
+        }
+      }
+
+      if (resolvedForConditional === undefined) {
+        throw new TaxEngineError(
+          `Ambiguous India GST classification for ${kind} ${code} on ${input.calculationDate}`,
+          {
+            code: TaxEngineErrorCode.AMBIGUOUS_TAX_CLASSIFICATION,
+            details: {
+              kind,
+              code,
+              matchedCode: outcome.matchedCode,
+              calculationDate: input.calculationDate,
+              reason: outcome.reason,
+              candidates: outcome.variants,
+              itemIndex: index,
+            },
+          },
+        );
+      }
+    }
+
+    const baseSchedule = assertResolvedIndiaRate(resolvedForConditional!, {
       kind,
       code,
       calculationDate: input.calculationDate,
       itemIndex: index,
     });
 
-    const taxability = schedule.taxability;
-    const placeOfSupply = resolvePlaceOfSupply(
-      {
-        seller,
-        buyer,
-        item,
-      },
-      this.placeOfSupplyRules,
-    );
+    let effectiveAttributes: IndiaConditionalTaxAttributes | undefined = item.attributes;
+    if (
+      effectiveAttributes?.unitAmount === undefined
+      && ruleUsesUnitAmount(kind, baseSchedule.code, input.calculationDate, this.conditionalRules)
+    ) {
+      const perUnitAmount = item.quantity > 0 ? item.amount.amount / item.quantity : item.amount.amount;
+      const derivedUnitAmount =
+        item.pricingMode === PricingMode.INCLUSIVE && baseSchedule.ratePercent > 0
+          ? roundAmount((perUnitAmount * 100) / (100 + baseSchedule.ratePercent))
+          : roundAmount(perUnitAmount);
+      effectiveAttributes = {
+        ...effectiveAttributes,
+        unitAmount: derivedUnitAmount,
+      };
+    }
+
+    const schedule = applyConditionalIndiaTaxRules({
+      resolved: baseSchedule,
+      calculationDate: input.calculationDate,
+      ...(effectiveAttributes !== undefined ? { attributes: effectiveAttributes } : {}),
+      rules: this.conditionalRules,
+    });
+
+    const isZeroRatedParty =
+      buyer.customerType === IndiaCustomerType.SEZ
+      || buyer.customerType === IndiaCustomerType.EXPORT;
+    const taxability = isZeroRatedParty ? IndiaTaxability.ZERO_RATED : schedule.taxability;
+    const placeOfSupply =
+      buyer.customerType === IndiaCustomerType.EXPORT && buyer.state === 'OTH'
+        ? {
+            state: 'OTH',
+            ruleId: 'EXPORT_OUTSIDE_INDIA',
+            matchedBy: 'customerType' as const,
+            source: 'OTH' as const,
+          }
+        : resolvePlaceOfSupply(
+            {
+              seller,
+              buyer,
+              item,
+            },
+            this.placeOfSupplyRules,
+          );
 
     const reverseChargeFlag =
       item.reverseCharge !== undefined
@@ -308,6 +434,9 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
       ...(reverseChargeFlag !== undefined
         ? { reverseCharge: reverseChargeFlag }
         : {}),
+      ...(input.withPaymentOfTax !== undefined
+        ? { withPaymentOfTax: input.withPaymentOfTax }
+        : {}),
     });
 
     const currency = item.amount.currency;
@@ -317,6 +446,8 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
       placeOfSupply,
       scheduleCode: schedule.code,
       scheduleKind: schedule.kind,
+      ...(schedule.appliedRuleId !== undefined ? { conditionalRuleId: schedule.appliedRuleId } : {}),
+      ...(charge.reason !== undefined ? { chargeReason: charge.reason } : {}),
       supplierState: seller.state,
       buyerState: buyer.state,
       stateCodeSource: this.stateCodeSource,
@@ -360,23 +491,25 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
     }
 
     if (taxability === IndiaTaxability.ZERO_RATED) {
-      const computed = noTaxLine();
-      return {
-        country: 'IN',
-        taxability,
-        chargeMode: charge.chargeMode,
-        liabilityParty: charge.levyTax ? charge.liabilityParty : LiabilityParty.NONE,
-        currency,
-        pricingMode,
-        originalAmount: computed.originalAmount,
-        taxableAmount: computed.taxableAmount,
-        taxes: [],
-        totalTax: computed.totalTax,
-        roundingDifference: zeroRounding(currency),
-        finalAmount: computed.finalAmount,
-        ...(computed.discount !== undefined ? { discount: computed.discount } : {}),
-        details: baseDetails,
-      };
+      if (!charge.levyTax || schedule.ratePercent === 0 || isNilExemptOrNonGst(schedule.taxability)) {
+        const computed = noTaxLine();
+        return {
+          country: 'IN',
+          taxability,
+          chargeMode: charge.chargeMode,
+          liabilityParty: charge.levyTax ? charge.liabilityParty : LiabilityParty.NONE,
+          currency,
+          pricingMode,
+          originalAmount: computed.originalAmount,
+          taxableAmount: computed.taxableAmount,
+          taxes: [],
+          totalTax: computed.totalTax,
+          roundingDifference: zeroRounding(currency),
+          finalAmount: computed.finalAmount,
+          ...(computed.discount !== undefined ? { discount: computed.discount } : {}),
+          details: baseDetails,
+        };
+      }
     }
 
     if (!carriesGstHeads(taxability)) {
@@ -390,7 +523,7 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
       const computed = noTaxLine();
       return {
         country: 'IN',
-        taxability: IndiaTaxability.TAXABLE,
+        taxability: schedule.taxability,
         chargeMode: charge.chargeMode,
         liabilityParty: charge.liabilityParty,
         currency,
@@ -404,18 +537,20 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
         ...(computed.discount !== undefined ? { discount: computed.discount } : {}),
         details: {
           ...baseDetails,
-          reason: 'NO_FORWARD_CHARGE',
+          reason: charge.reason ?? 'NO_FORWARD_CHARGE',
         },
       };
     }
 
+    const effectiveCessRate = item.cessRatePercent ?? schedule.cessRatePercent;
     const heads = withIndiaCessHead(
       selectIndiaTaxHeads({
         supplierState: seller.state,
         placeOfSupplyState: placeOfSupply.state,
         totalRatePercent: schedule.ratePercent,
+        ...(charge.forceInterState === true ? { forceInterState: true } : {}),
       }),
-      schedule.cessRatePercent,
+      effectiveCessRate,
     );
 
     if (heads.length === 0) {
@@ -440,7 +575,7 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
 
     return {
       country: 'IN',
-      taxability: IndiaTaxability.TAXABLE,
+      taxability,
       chargeMode: charge.chargeMode,
       liabilityParty: charge.liabilityParty,
       currency,

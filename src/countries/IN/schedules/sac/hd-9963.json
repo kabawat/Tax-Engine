@@ -5,13 +5,55 @@
     "entries": [
         {
             "code": "996311",
-            "description": "ROOM OR UNIT ACCOMMODATION SERVICES PROVIDED BY HOTELS, INN, GUEST HOUSE, CLUB ETC",
+            "description": "ROOM OR UNIT ACCOMMODATION SERVICES PROVIDED BY HOTELS, INN, GUEST HOUSE, CLUB OR COMPOSITE ACCOMMODATION",
             "rateHistory": [
                 {
-                    "ratePercent": 18,
+                    "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "HOTEL_ACCOMMODATION_UPTO_7500",
+                    "description": "Hotel/inn accommodation up to Rs 7,500 per unit per day (5% without ITC)",
+                    "isDefault": true,
+                    "notificationRef": "15/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "HOTEL_ACCOMMODATION_ABOVE_7500",
+                    "description": "Hotel/inn accommodation above Rs 7,500 per unit per day (18% with ITC)",
+                    "condition": "classification=LUXURY_HOTEL",
+                    "notificationRef": "15/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -77,13 +119,43 @@
         },
         {
             "code": "996331",
-            "description": "SERVICES PROVIDED BY RESTAURANTS, CAFES AND SIMILAR EATING FACILITIES INCLUDING TAKEAWAY SERVICES, ROOM SERVICES AND DOOR DELIVERY OF FOOD.",
+            "description": "SERVICES PROVIDED BY RESTAURANTS, CAFES AND SIMILAR EATING FACILITIES INCLUDING TAKEAWAY SERVICES, ROOM SERVICES AND DOOR DELIVERY OF FOOD",
             "rateHistory": [
                 {
-                    "ratePercent": 18,
+                    "ratePercent": 5,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-07-01",
+                    "effectiveFrom": "2017-11-15",
                     "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "STANDALONE_RESTAURANT_NO_ITC",
+                    "description": "Standalone restaurant, cafe and food delivery service (5% without ITC)",
+                    "isDefault": true,
+                    "notificationRef": "15/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-11-15",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "HOTEL_SPECIFIED_PREMISES_ITC",
+                    "description": "Restaurant inside specified premises with room tariff >= Rs 7,500 (18% with ITC)",
+                    "condition": "classification=SPECIFIED_PREMISES",
+                    "notificationRef": "15/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },

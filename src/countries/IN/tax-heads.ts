@@ -10,6 +10,7 @@ export function selectIndiaTaxHeads(options: {
   readonly supplierState: string;
   readonly placeOfSupplyState: string;
   readonly totalRatePercent: number;
+  readonly forceInterState?: boolean;
 }): readonly TaxHeadSpec[] {
   const supplier = normalizeIndiaState(options.supplierState);
   const pos = normalizeIndiaState(options.placeOfSupplyState);
@@ -19,7 +20,7 @@ export function selectIndiaTaxHeads(options: {
     return [];
   }
 
-  if (supplier === pos) {
+  if (options.forceInterState !== true && supplier === pos) {
     const half = total / 2;
     const localHead = isUnionTerritoryWithUtgst(pos)
       ? IndiaTaxHead.UTGST

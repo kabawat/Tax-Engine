@@ -131,27 +131,73 @@
         },
         {
             "code": "2202",
-            "description": "Carbonated Beverages of Fruit Drink or Carbonated Beverages\nwith Fruit Juice.",
+            "description": "WATERS, INCLUDING MINERAL WATERS AND AERATED WATERS, CONTAINING ADDED SUGAR OR OTHER SWEETENING MATTER OR FLAVOURED, AND OTHER NON-ALCOHOLIC BEVERAGES, NOT INCLUDING FRUIT, NUT OR VEGETABLE JUICES OF HEADING 2009",
             "rateHistory": [
                 {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2021-09-30"
-                },
-                {
-                    "ratePercent": 28,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2021-10-01",
-                    "effectiveTo": "2025-09-21"
-                },
-                {
-                    "ratePercent": 40,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
-            ]
+            ],
+            "variants": [
+                {
+                    "id": "FRUIT_PULP_OR_SOY_MILK_DRINK",
+                    "description": "Fruit pulp or fruit juice based drinks, milk/soya milk drinks",
+                    "condition": "classification=FRUIT_PULP_DRINK",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "NON_ALCOHOLIC_BEVERAGES_OTHER",
+                    "description": "Other non-alcoholic beverages (non-carbonated / tender coconut / tender plant drinks)",
+                    "condition": "classification=NON_CARBONATED_BEVERAGE",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "AERATED_CARBONATED_CAFFEINATED",
+                    "description": "Aerated waters / Carbonated beverages with fruit juice or added sugar / Caffeinated beverages",
+                    "condition": "classification=CARBONATED_BEVERAGE",
+                    "notificationRef": "9/2025-CT(R) Sch III",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ],
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "FRUIT_MILK_5_VS_GENERAL_18_VS_CARBONATED_40"
         },
         {
             "code": "22021010",
@@ -281,21 +327,59 @@
         },
         {
             "code": "220299",
-            "description": "OTHER (Other non-alcoholic beverages)",
+            "description": "WATERS, INCLUDING MINERAL WATERS AND AERATED WATERS, CONTAINING ADDED SUGAR OR FLAVOURED, AND OTHER NON-ALCOHOLIC BEVERAGES - OTHER",
             "rateHistory": [
                 {
-                    "ratePercent": 28,
+                    "ratePercent": 18,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2021-10-01",
-                    "effectiveTo": "2025-09-21"
-                },
-                {
-                    "ratePercent": 40,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
+                    "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
-            ]
+            ],
+            "variants": [
+                {
+                    "id": "FRUIT_PULP_OR_SOY_MILK_DRINK",
+                    "description": "Fruit pulp or fruit juice based drinks, milk/soya milk drinks",
+                    "condition": "classification=FRUIT_PULP_DRINK",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "AERATED_CARBONATED_CAFFEINATED",
+                    "description": "Carbonated Beverages of Fruit Drink or other aerated/caffeinated non-alcoholic beverages",
+                    "condition": "classification=CARBONATED_BEVERAGE",
+                    "notificationRef": "9/2025-CT(R) Sch III",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ],
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "FRUIT_MILK_5_VS_OTHER_18_VS_AERATED_40"
         },
         {
             "code": "22029910",
@@ -389,19 +473,49 @@
         },
         {
             "code": "2207",
-            "description": "Ethyl alcohol supplied to Oil Marketing Companies for blending with motor spirit (petrol)",
+            "description": "UNDENATURED ETHYL ALCOHOL OF AN ALCOHOLIC STRENGTH BY VOLUME OF 80% VOL OR HIGHER; ETHYL ALCOHOL AND OTHER SPIRITS, DENATURED, OF ANY STRENGTH",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2018-07-26"
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "ETHYL_ALCOHOL_GENERAL",
+                    "description": "Ethyl alcohol and other spirits, denatured, of any strength (general / industrial)",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 5,
-                    "taxability": "TAXABLE",
-                    "effectiveFrom": "2018-07-27",
-                    "effectiveTo": null
+                    "id": "ETHANOL_FOR_OMC_BLENDING",
+                    "description": "Ethyl alcohol supplied to Oil Marketing Companies for blending with motor spirit (petrol)",
+                    "condition": "classification=ETHANOL_OMC_BLENDING",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2018-12-31"
+                        },
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2019-01-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },

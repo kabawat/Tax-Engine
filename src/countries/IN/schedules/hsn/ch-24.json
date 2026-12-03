@@ -389,6 +389,12 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 40,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -575,12 +581,18 @@
         },
         {
             "code": "24022060",
-            "description": "",
+            "description": "CIGARETTES CONTAINING TOBACCO - FILTER CIGARETTES OF LENGTH EXCEEDING 75 MM BUT NOT EXCEEDING 85 MM",
             "rateHistory": [
                 {
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 40,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -677,7 +689,7 @@
         },
         {
             "code": "2403",
-            "description": "Bidis",
+            "description": "OTHER MANUFACTURED TOBACCO AND MANUFACTURED TOBACCO SUBSTITUTES; HOMOGENISED OR RECONSTITUTED TOBACCO; TOBACCO EXTRACTS AND ESSENCES",
             "rateHistory": [
                 {
                     "ratePercent": 28,
@@ -686,10 +698,52 @@
                     "effectiveTo": "2025-09-21"
                 },
                 {
-                    "ratePercent": 18,
+                    "ratePercent": 40,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "MANUFACTURED_TOBACCO_GENERAL",
+                    "description": "Other manufactured tobacco, chewing tobacco, zarda, snuff, hookah/gudaku",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch III",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "BIDIS",
+                    "description": "Bidis",
+                    "condition": "classification=BIDIS",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },

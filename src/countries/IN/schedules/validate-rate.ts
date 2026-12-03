@@ -1,11 +1,15 @@
 import { TaxEngineError, TaxEngineErrorCode } from '../../../errors/TaxEngineError.js';
 import { IndiaTaxability, type IndiaTaxability as IndiaTaxabilityType } from '../types.js';
 import {
-  resolveScheduleEntry,
+  resolveIndiaScheduleOutcome,
   type IndiaScheduleEntry,
   type IndiaScheduleIndex,
   type ResolvedIndiaScheduleEntry,
 } from './index.js';
+import {
+  applyConditionalIndiaTaxRules,
+  type IndiaConditionalTaxAttributes,
+} from './conditional-rules.js';
 
 // Shipped GST slabs observed in the bundled schedule
 const KNOWN_GST_SLABS = new Set([0, 0.25, 3, 5, 12, 18, 28, 40]);
@@ -18,6 +22,9 @@ export interface ValidateIndiaGstRateInput {
   readonly calculationDate: string;
   readonly ratePercent?: number;
   readonly taxability?: IndiaTaxabilityType;
+  readonly variantId?: string;
+  readonly classification?: string;
+  readonly attributes?: IndiaConditionalTaxAttributes;
   readonly schedule?: IndiaScheduleIndex | readonly IndiaScheduleEntry[];
 }
 
@@ -171,14 +178,21 @@ export function validateIndiaGstRateWithSchedule(
     );
   }
 
-  const resolved = resolveScheduleEntry(
+  const classification = input.classification ?? input.attributes?.classification;
+  const outcome = resolveIndiaScheduleOutcome(
     code,
     input.kind,
     input.calculationDate,
     input.schedule,
+    {
+      ...(input.variantId !== undefined ? { variantId: input.variantId } : {}),
+      ...(classification !== undefined ? { classification } : {}),
+    },
   );
 
-  if (resolved === undefined) {
+  let resolved: ResolvedIndiaScheduleEntry | undefined = outcome.resolved;
+
+  if (outcome.status === 'UNRESOLVED') {
     reject(
       `No India GST schedule entry for ${input.kind} ${code} on ${input.calculationDate}`,
       TaxEngineErrorCode.NO_RULE_FOUND,
@@ -186,49 +200,92 @@ export function validateIndiaGstRateWithSchedule(
         kind: input.kind,
         code,
         calculationDate: input.calculationDate,
+        reason: outcome.reason,
       },
     );
   }
 
-  assertResolvedIndiaRate(resolved, {
+  if (outcome.status === 'AMBIGUOUS') {
+    if (input.attributes && outcome.variants[0]) {
+      const first = outcome.variants[0];
+      const cond = applyConditionalIndiaTaxRules({
+        resolved: {
+          code: outcome.matchedCode ?? code,
+          kind: input.kind,
+          description: first.description,
+          ratePercent: first.ratePercent,
+          taxability: first.taxability,
+          effectiveFrom: first.effectiveFrom,
+          effectiveTo: first.effectiveTo,
+        },
+        calculationDate: input.calculationDate,
+        attributes: input.attributes,
+      });
+      if (cond.appliedRuleId !== undefined) {
+        resolved = cond;
+      }
+    }
+    if (resolved === undefined) {
+      reject(
+        `Ambiguous GST classification for ${input.kind} ${code} on ${input.calculationDate}`,
+        TaxEngineErrorCode.AMBIGUOUS_TAX_CLASSIFICATION,
+        {
+          kind: input.kind,
+          code,
+          matchedCode: outcome.matchedCode,
+          calculationDate: input.calculationDate,
+          reason: outcome.reason,
+          candidates: outcome.variants,
+        },
+      );
+    }
+  } else if (resolved && input.attributes) {
+    resolved = applyConditionalIndiaTaxRules({
+      resolved,
+      calculationDate: input.calculationDate,
+      attributes: input.attributes,
+    });
+  }
+
+  assertResolvedIndiaRate(resolved!, {
     calculationDate: input.calculationDate,
   });
 
   if (
     input.ratePercent !== undefined &&
-    input.ratePercent !== resolved.ratePercent
+    input.ratePercent !== resolved!.ratePercent
   ) {
     reject(
-      `Requested ratePercent ${input.ratePercent} does not match schedule rate ${resolved.ratePercent}`,
+      `Requested ratePercent ${input.ratePercent} does not match schedule rate ${resolved!.ratePercent}`,
       TaxEngineErrorCode.INVALID_TAX_RATE,
       {
         kind: input.kind,
         code,
         calculationDate: input.calculationDate,
         requestedRatePercent: input.ratePercent,
-        scheduleRatePercent: resolved.ratePercent,
-        scheduleCode: resolved.code,
+        scheduleRatePercent: resolved!.ratePercent,
+        scheduleCode: resolved!.code,
       },
     );
   }
 
   if (
     input.taxability !== undefined &&
-    input.taxability !== resolved.taxability
+    input.taxability !== resolved!.taxability
   ) {
     reject(
-      `Requested taxability ${input.taxability} does not match schedule taxability ${resolved.taxability}`,
+      `Requested taxability ${input.taxability} does not match schedule taxability ${resolved!.taxability}`,
       TaxEngineErrorCode.INVALID_INPUT,
       {
         kind: input.kind,
         code,
         calculationDate: input.calculationDate,
         requestedTaxability: input.taxability,
-        scheduleTaxability: resolved.taxability,
-        scheduleCode: resolved.code,
+        scheduleTaxability: resolved!.taxability,
+        scheduleCode: resolved!.code,
       },
     );
   }
 
-  return resolved;
+  return resolved!;
 }

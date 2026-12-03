@@ -3,6 +3,7 @@ import type { PricingMode } from '../../models/pricing-mode.js';
 import type { DiscountInput, DiscountMode } from '../../discount/types.js';
 import type { PlaceOfSupplyRule } from './place-of-supply/index.js';
 import type { ServiceFamilyRule } from './place-of-supply/service-family-rules.js';
+import type { IndiaConditionalRule, IndiaConditionalTaxAttributes } from './schedules/conditional-rules.js';
 import type { IndiaScheduleEntry, IndiaScheduleIndex } from './schedules/index.js';
 import type { IndiaCustomerType, IndiaTaxpayerType } from './types.js';
 
@@ -22,6 +23,8 @@ export interface IndiaTaxConfig {
   readonly serviceFamilyRules?: readonly ServiceFamilyRule[];
   // Full PoS rule list override
   readonly placeOfSupplyRules?: readonly PlaceOfSupplyRule[];
+  // Conditional GST rules override/extension (defaults to statutory rules)
+  readonly conditionalRules?: readonly IndiaConditionalRule[];
 }
 
 export interface IndiaParty {
@@ -51,6 +54,9 @@ export interface IndiaItemInput {
   readonly placeOfSupplyState?: string;
   readonly deliveryState?: string;
   readonly reverseCharge?: boolean;
+  readonly cessRatePercent?: number;
+  readonly variantId?: string;
+  readonly attributes?: IndiaConditionalTaxAttributes;
 }
 
 export interface IndiaTaxInput {
@@ -60,4 +66,5 @@ export interface IndiaTaxInput {
   readonly calculationDate: string;
   readonly documentType?: 'INVOICE' | 'CREDIT_NOTE' | 'DEBIT_NOTE' | 'ADVANCE';
   readonly reverseCharge?: boolean;
+  readonly withPaymentOfTax?: boolean;
 }

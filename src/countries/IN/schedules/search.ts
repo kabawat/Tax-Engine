@@ -1,4 +1,11 @@
-import type { IndiaScheduleEntry, IndiaScheduleIndex, IndiaScheduleRatePeriod, ResolvedIndiaScheduleEntry } from './index.js';
+import {
+  resolveScheduleVariantsForDate,
+  type IndiaScheduleEntry,
+  type IndiaScheduleIndex,
+  type IndiaScheduleRatePeriod,
+  type ResolvedIndiaScheduleEntry,
+  type ResolvedIndiaScheduleVariant,
+} from './index.js';
 import { INDIA_FULL_SCHEDULE_INDEX, entriesForIndiaScheduleShards } from './full.js';
 import { findEffectiveRatePeriod, sortedRateHistoryDesc } from './rate-history.js';
 
@@ -10,7 +17,10 @@ export interface IndiaScheduleSearchOptions {
 }
 export interface IndiaScheduleSearchResultItem {
   readonly code: string; readonly kind: 'HSN' | 'SAC'; readonly description?: string;
-  readonly rateHistory: readonly IndiaScheduleRatePeriod[]; readonly resolvedRate?: ResolvedIndiaScheduleEntry;
+  readonly rateHistory: readonly IndiaScheduleRatePeriod[];
+  readonly resolvedRate?: ResolvedIndiaScheduleEntry;
+  readonly resolutionStatus: 'RESOLVED' | 'AMBIGUOUS';
+  readonly variants?: readonly ResolvedIndiaScheduleVariant[];
 }
 export interface PaginatedScheduleResult<T = IndiaScheduleSearchResultItem> {
   readonly items: readonly T[]; readonly total: number; readonly page: number; readonly limit: number;
@@ -23,11 +33,17 @@ const normalizedRateHistories = new WeakMap<readonly IndiaScheduleRatePeriod[], 
 function descriptionOf(entry: IndiaScheduleEntry): string {
   const cached = normalizedDescriptions.get(entry);
   if (cached !== undefined) return cached;
-  const normalized = (entry.description ?? '').toLowerCase();
+  const variantText = entry.variants?.map((v) => v.description).join(' ') ?? '';
+  const normalized = `${entry.description ?? ''} ${variantText}`.trim().toLowerCase();
   normalizedDescriptions.set(entry, normalized);
   return normalized;
 }
-function resolveForDate(entry: IndiaScheduleEntry, date: string): ResolvedIndiaScheduleEntry | undefined {
+function resolveForDate(
+  entry: IndiaScheduleEntry,
+  date: string,
+  activeVariants: readonly ResolvedIndiaScheduleVariant[],
+): ResolvedIndiaScheduleEntry | undefined {
+  if (entry.resolutionStatus === 'AMBIGUOUS') return undefined;
   let history = normalizedRateHistories.get(entry.rateHistory);
   if (history === undefined) {
     history = entry.rateHistory.every((period, index, values) => index === 0 || values[index - 1]!.effectiveFrom >= period.effectiveFrom)
@@ -41,6 +57,8 @@ function resolveForDate(entry: IndiaScheduleEntry, date: string): ResolvedIndiaS
     ratePercent: period.ratePercent, taxability: period.taxability, effectiveFrom: period.effectiveFrom, effectiveTo: period.effectiveTo,
     ...(period.reverseCharge !== undefined ? { reverseCharge: period.reverseCharge } : {}),
     ...(period.cessRatePercent !== undefined ? { cessRatePercent: period.cessRatePercent } : {}),
+    ...(activeVariants.length > 0 ? { variants: activeVariants } : {}),
+    ...(entry.resolutionStatus !== undefined ? { resolutionStatus: entry.resolutionStatus } : {}),
   };
 }
 function score(entry: IndiaScheduleEntry, query: string, tokens: readonly string[]): number {
@@ -81,7 +99,6 @@ class BoundedResults {
 }
 
 function narrowedDefaultEntries(code: string, chapter: string, kind: IndiaScheduleSearchOptions['kind']): Iterable<IndiaScheduleEntry> | undefined {
-  if (kind === undefined && !chapter && code.length > 0 && code.length < 4) return undefined;
   const hsnPrefix = chapter || (code.length >= 2 ? code.slice(0, 2) : '');
   const shardIds: string[] = [];
   if (hsnPrefix && (kind === undefined || kind === 'HSN') && /^\d{2}$/.test(hsnPrefix)) shardIds.push(`hsn-${hsnPrefix}`);
@@ -89,8 +106,17 @@ function narrowedDefaultEntries(code: string, chapter: string, kind: IndiaSchedu
   return shardIds.length ? entriesForIndiaScheduleShards(shardIds) : undefined;
 }
 function toItem(entry: IndiaScheduleEntry, date: string | undefined): IndiaScheduleSearchResultItem {
-  const item: IndiaScheduleSearchResultItem = { code: entry.code, kind: entry.kind, ...(entry.description !== undefined ? { description: entry.description } : {}), rateHistory: entry.rateHistory };
-  const resolvedRate = date === undefined ? undefined : resolveForDate(entry, date);
+  const effectiveDate = date ?? new Date().toISOString().slice(0, 10);
+  const variants = resolveScheduleVariantsForDate(entry.variants, effectiveDate);
+  const item: IndiaScheduleSearchResultItem = {
+    code: entry.code,
+    kind: entry.kind,
+    ...(entry.description !== undefined ? { description: entry.description } : {}),
+    rateHistory: entry.rateHistory,
+    resolutionStatus: entry.resolutionStatus ?? 'RESOLVED',
+    ...(variants.length > 0 ? { variants } : {}),
+  };
+  const resolvedRate = date === undefined ? undefined : resolveForDate(entry, date, variants);
   return resolvedRate === undefined ? item : { ...item, resolvedRate };
 }
 
@@ -100,7 +126,7 @@ export function searchIndiaSchedule(options: IndiaScheduleSearchOptions = {}): P
   const tokens = query ? query.split(/\s+/).filter(Boolean) : [];
   const code = options.code?.trim().replace(/\s+/g, '') ?? '';
   const description = options.description?.trim().toLowerCase() ?? '';
-  const chapter = options.chapter?.trim() ? options.chapter.trim().padStart(2, '0') : '';
+  const chapter = options.chapter?.trim().padStart(2, '0') ?? '';
   const rawPage = Number(options.page); const page = Number.isFinite(rawPage) && rawPage > 0 ? Math.floor(rawPage) : 1;
   const rawLimit = Number(options.limit); const unbounded = rawLimit === 0 || rawLimit === Infinity;
   const limit = !unbounded && Number.isFinite(rawLimit) && rawLimit > 0 ? Math.floor(rawLimit) : 20;

@@ -76,8 +76,10 @@ export function resolveIndiaStateCode(input: string): string | undefined {
   const raw = normalizeIndiaState(String(input || ''));
   if (!raw) return undefined;
 
+  if (raw === 'OTH') return 'OTH';
+
   if (/^[A-Z]{2}$/.test(raw)) {
-    return isKnownIndiaState(raw) || raw === 'OTH' ? raw : undefined;
+    return isKnownIndiaState(raw) ? raw : undefined;
   }
 
   if (!/^\d{1,2}$/.test(raw)) return undefined;

@@ -122,3 +122,8 @@ export { DefaultTaxRuleValidator } from './validators/default-tax-rule.validator
 export { validateTaxRule } from './validators/validate-tax-rule.js';
 export { validateTaxRules } from './validators/validate-tax-rules.js';
 export { validateTaxInput } from './validators/validate-tax-input.js';
+
+export type {
+  IndiaConditionalRule,
+  IndiaConditionalTaxAttributes,
+} from './countries/IN/schedules/conditional-rules.js';

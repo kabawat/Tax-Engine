@@ -578,8 +578,8 @@
             "description": "VESSELS AND OTHER FLOATING STRUCTURES FOR BREAKING UP",
             "rateHistory": [
                 {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
