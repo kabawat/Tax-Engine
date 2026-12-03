@@ -3697,6 +3697,70 @@
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
+            ],
+            "variants": [
+                {
+                    "id": "PLASTIC_ARTICLES_GENERAL",
+                    "description": "Other articles of plastics and articles of materials of headings 3901 to 3914",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "FEEDING_BOTTLES",
+                    "description": "Feeding bottles",
+                    "condition": "classification=FEEDING_BOTTLES",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "PLASTIC_BEADS",
+                    "description": "Plastic beads",
+                    "condition": "classification=PLASTIC_BEADS",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "PLASTIC_BANGLES",
+                    "description": "Plastic bangles",
+                    "condition": "classification=PLASTIC_BANGLES",
+                    "notificationRef": "10/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 0,
+                            "taxability": "EXEMPT",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
             ]
         },
         {

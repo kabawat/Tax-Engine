@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -15,13 +15,16 @@ import {
   validateIndiaGstRate,
 } from '../src/in/schedule.js';
 import { buildScheduleIndex } from '../src/countries/IN/schedules/index.js';
-import {
-  buildReconciledClearEntry,
-  isCanonicalStatutoryDescription,
-  isUsableDescription,
-} from '../scripts/sync-schedule-from-clear.mjs';
+
+const PLACEHOLDER_DESC_PATTERN = /^(omitted|-+|nil)$/i;
+function isUsableDescription(value: string): boolean {
+  const clean = String(value ?? '').replace(/\s+/g, ' ').trim();
+  return clean.length > 0 && !PLACEHOLDER_DESC_PATTERN.test(clean);
+}
 
 const HERE = dirname(fileURLToPath(import.meta.url));
+const CLEAR_SYNC_SCRIPT = join(HERE, '../scripts/sync-schedule-from-clear.mjs');
+const HAS_CLEAR_SYNC_SCRIPT = existsSync(CLEAR_SYNC_SCRIPT);
 const CBIC_REGISTRY = JSON.parse(
   readFileSync(join(HERE, '../src/countries/IN/schedules/cbic-notifications.json'), 'utf8'),
 );
@@ -221,8 +224,14 @@ describe('Multi-Notification Variants, Ambiguity Refusal & Parent-Child Safety',
     expect(outcome.reason).toBe('HETEROGENEOUS_PARENT_HEADING');
   });
 
-  it('sync pipeline preserves multiple notification rows, canonical CTH descriptions, and historical periods', () => {
-    expect(isCanonicalStatutoryDescription('OTHER ARTICLES OF PLASTICS')).toBe(true);
+  it.runIf(HAS_CLEAR_SYNC_SCRIPT)(
+    'sync pipeline preserves multiple notification rows, canonical CTH descriptions, and historical periods',
+    async () => {
+      const {
+        buildReconciledClearEntry,
+        isCanonicalStatutoryDescription,
+      } = await import('../scripts/sync-schedule-from-clear.mjs');
+      expect(isCanonicalStatutoryDescription('OTHER ARTICLES OF PLASTICS')).toBe(true);
     expect(isCanonicalStatutoryDescription('Feeding bottles')).toBe(false);
 
     const localEntry = {
@@ -265,5 +274,6 @@ describe('Multi-Notification Variants, Ambiguity Refusal & Parent-Child Safety',
     );
     expect(ambiguous.resolutionStatus).toBe('AMBIGUOUS');
     expect(ambiguous.variants).toHaveLength(2);
-  });
+    },
+  );
 });

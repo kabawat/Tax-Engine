@@ -5,18 +5,18 @@
     "entries": [
         {
             "code": "4501",
-            "description": "Natural cork, raw or simply prepared",
+            "description": "NATURAL CORK, RAW OR SIMPLY PREPARED; WASTE CORK; CRUSHED, GRANULATED OR GROUND CORK",
             "rateHistory": [
                 {
-                    "ratePercent": 18,
+                    "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2018-12-31"
+                    "effectiveTo": "2025-09-21"
                 },
                 {
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2019-01-01",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -95,6 +95,12 @@
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2019-01-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -143,6 +149,12 @@
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2019-01-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -299,6 +311,12 @@
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2019-01-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]

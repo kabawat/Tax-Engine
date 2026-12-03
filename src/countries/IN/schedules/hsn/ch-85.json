@@ -1033,6 +1033,36 @@
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
+            ],
+            "variants": [
+                {
+                    "id": "TRANSFORMERS_CONVERTERS_GENERAL",
+                    "description": "Electrical transformers, UPS, inverters, rectifiers and inductors",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "EV_CHARGER",
+                    "description": "Charger or charging station for electrically operated vehicles",
+                    "condition": "classification=EV_CHARGER",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2019-08-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -1500,6 +1530,36 @@
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-11-15",
                     "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "PRIMARY_BATTERIES_GENERAL",
+                    "description": "Dry cells, lithium primary cells and primary batteries",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-11-15",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "DRONE_HIGH_PERFORMANCE_BATTERY",
+                    "description": "High performance batteries for drones and specialised defence equipment",
+                    "condition": "classification=DRONE_HIGH_PERFORMANCE_BATTERY",
+                    "notificationRef": "10/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 0,
+                            "taxability": "EXEMPT",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -2201,6 +2261,12 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -2339,6 +2405,12 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -2369,6 +2441,12 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -2399,6 +2477,12 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -2429,6 +2513,12 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -5393,19 +5483,43 @@
         },
         {
             "code": "8525",
-            "description": "Communication devices including software defined radios with\ncomponent and accessories",
+            "description": "TRANSMISSION APPARATUS FOR RADIO-BROADCASTING OR TELEVISION, WHETHER OR NOT INCORPORATING RECEPTION APPARATUS OR SOUND RECORDING OR REPRODUCING APPARATUS; TELEVISION CAMERAS, DIGITAL CAMERAS AND VIDEO CAMERA RECORDERS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2019-01-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "CAMERAS_TRANSMISSION_GENERAL",
+                    "description": "Digital cameras, CCTV/TV cameras and broadcasting transmission apparatus",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
                 },
                 {
-                    "ratePercent": 0,
-                    "taxability": "NIL_RATED",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "id": "DEFENCE_SDR_COMMUNICATION",
+                    "description": "Communication devices including software defined radios (defence exemption)",
+                    "condition": "classification=DEFENCE_SDR",
+                    "notificationRef": "10/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 0,
+                            "taxability": "EXEMPT",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
                 }
             ]
         },
@@ -6293,6 +6407,12 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -8011,6 +8131,36 @@
                     "effectiveFrom": "2017-11-15",
                     "effectiveTo": null
                 }
+            ],
+            "variants": [
+                {
+                    "id": "SWITCHGEAR_CONNECTORS_GENERAL",
+                    "description": "Switches, relays, fuses, plugs, sockets and circuit protection apparatus",
+                    "isDefault": true,
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-11-15",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "FLIGHT_MOTION_SIMULATOR",
+                    "description": "Flight Motion Simulator and its parts",
+                    "condition": "classification=FLIGHT_MOTION_SIMULATOR",
+                    "notificationRef": "10/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 0,
+                            "taxability": "EXEMPT",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
             ]
         },
         {
@@ -8891,12 +9041,18 @@
         },
         {
             "code": "85395000",
-            "description": "LIGHT-EMITTING DIODE (LED) LAMPS",
+            "description": "ELECTRIC FILAMENT OR DISCHARGE LAMPS - LIGHT-EMITTING DIODE (LED) LAMPS",
             "rateHistory": [
                 {
                     "ratePercent": 12,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
                     "effectiveTo": null
                 }
             ]
@@ -9095,7 +9251,7 @@
         },
         {
             "code": "854072",
-            "description": "",
+            "description": "THERMIONIC, COLD CATHODE OR PHOTO-CATHODE VALVES AND TUBES - MICROWAVE TUBES : KLYSTRONS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
@@ -9107,7 +9263,7 @@
         },
         {
             "code": "85407200",
-            "description": "",
+            "description": "THERMIONIC, COLD CATHODE OR PHOTO-CATHODE VALVES AND TUBES - MICROWAVE TUBES : KLYSTRONS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
