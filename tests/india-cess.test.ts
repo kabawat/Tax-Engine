@@ -316,4 +316,126 @@ describe('India cess calculation', () => {
     expect(result.taxes).toEqual([]);
     expect(result.totalTax.amount).toBe(0);
   });
+
+  it('supports quantity-based fixed cess and combined (% + fixed/unit) cess (exclusive, inclusive & discounted)', () => {
+    const fixedEngine = new Tax('IN', {
+      stateCodeSource: StateCodeSources.STATE,
+      schedule: [
+        {
+          code: '2701',
+          kind: 'HSN',
+          rateHistory: [
+            { ratePercent: 5, taxability: IndiaTaxability.TAXABLE, effectiveFrom: '2017-07-01', effectiveTo: '2025-09-21', cessRatePercent: 0, cessPerUnitAmount: 400 },
+            { ratePercent: 18, taxability: IndiaTaxability.TAXABLE, effectiveFrom: '2025-09-22', effectiveTo: null, cessRatePercent: 0, cessPerUnitAmount: 0 },
+          ],
+        },
+        {
+          code: '24022040',
+          kind: 'HSN',
+          rateHistory: [
+            { ratePercent: 28, taxability: IndiaTaxability.TAXABLE, effectiveFrom: '2017-07-01', effectiveTo: '2026-01-31', cessRatePercent: 5, cessPerUnitAmount: 2.75 },
+            { ratePercent: 40, taxability: IndiaTaxability.TAXABLE, effectiveFrom: '2026-02-01', effectiveTo: null, cessRatePercent: 0, cessPerUnitAmount: 0 },
+          ],
+        },
+      ],
+    });
+
+    // Quantity-based: 2 tonnes * 5000 = 10000 -> 5% GST (500) + 2*400 (800 Cess) = 1300 tax
+    const coalExcl = fixedEngine.calculate({
+      seller: { state: 'KA', gstin: KA_GSTIN },
+      buyer: { state: 'MH', gstin: MH_GSTIN },
+      items: [{ type: 'PRODUCT', hsn: '2701', amount: { amount: 5000, currency: 'INR' }, quantity: 2, pricingMode: PricingMode.EXCLUSIVE }],
+      calculationDate: '2025-06-01',
+    });
+    expect(coalExcl.taxes.find((t) => t.type === IndiaTaxHead.IGST)?.amount.amount).toBe(500);
+    expect(coalExcl.taxes.find((t) => t.type === IndiaTaxHead.CESS)?.amount.amount).toBe(800);
+    expect(coalExcl.totalTax.amount).toBe(1300);
+    expect(coalExcl.finalAmount.amount).toBe(11300);
+
+    // Inclusive with fixed cess: gross 14000, qty 1, 5% GST + 400 fixed -> (14000-400)/1.05 = 12952.38
+    const coalIncl = fixedEngine.calculate({
+      seller: { state: 'KA', gstin: KA_GSTIN },
+      buyer: { state: 'KA', gstin: KA_GSTIN },
+      items: [{ type: 'PRODUCT', hsn: '2701', amount: { amount: 14000, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.INCLUSIVE }],
+      calculationDate: '2025-06-01',
+    });
+    expect(coalIncl.finalAmount.amount).toBe(14000);
+    expect(coalIncl.taxableAmount.amount).toBe(12952.38);
+    expect(coalIncl.totalTax.amount).toBe(1047.62);
+    expect(coalIncl.taxes.find((t) => t.type === IndiaTaxHead.CESS)?.amount.amount).toBe(400);
+
+    // Combined (% + per-unit) cess with BEFORE_TAX discount: 1000 qty @ 10 = 10000 gross, 1000 disc -> 9000 taxable; 28% GST=2520; Cess=5% of 9000 (450) + 1000*2.75 (2750) = 3200
+    const cig = fixedEngine.calculate({
+      seller: { state: 'KA', gstin: KA_GSTIN },
+      buyer: { state: 'MH', gstin: MH_GSTIN },
+      items: [{
+        type: 'PRODUCT',
+        hsn: '24022040',
+        amount: { amount: 10, currency: 'INR' },
+        quantity: 1000,
+        pricingMode: PricingMode.EXCLUSIVE,
+        discount: { type: DiscountType.FIXED, value: 1000, mode: DiscountMode.BEFORE_TAX },
+      }],
+      calculationDate: '2025-06-01',
+    });
+    expect(cig.taxableAmount.amount).toBe(9000);
+    expect(cig.taxes.find((t) => t.type === IndiaTaxHead.IGST)?.amount.amount).toBe(2520);
+    expect(cig.taxes.find((t) => t.type === IndiaTaxHead.CESS)?.amount.amount).toBe(3200);
+    expect(cig.totalTax.amount).toBe(5720);
+
+    // Post-2026-02-01 cessation moves 24022040 to 40% GST + 0 Cess
+    const postCig = fixedEngine.calculate({
+      seller: { state: 'KA', gstin: KA_GSTIN },
+      buyer: { state: 'MH', gstin: MH_GSTIN },
+      items: [{ type: 'PRODUCT', hsn: '24022040', amount: { amount: 10, currency: 'INR' }, quantity: 100, pricingMode: PricingMode.EXCLUSIVE }],
+      calculationDate: '2026-04-01',
+    });
+    expect(postCig.taxes.map((t) => t.type)).toEqual([IndiaTaxHead.IGST]);
+    expect(postCig.totalTax.amount).toBe(400);
+  });
+
+  it('resolves canonical bundled Compensation Cess across historical & effective dates and blocks ambiguous 240220', () => {
+    const fullTax = new Tax('IN', { stateCodeSource: StateCodeSources.GSTIN });
+
+    // Aerated beverages 22021010: 28% + 12% Cess pre-2025-09-22, 40% + 0 Cess post-2025-09-22
+    const aeratedOld = fullTax.calculate({
+      seller: { gstin: KA_GSTIN },
+      buyer: { gstin: MH_GSTIN },
+      items: [{ type: 'PRODUCT', hsn: '22021010', amount: { amount: 1000, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+      calculationDate: '2025-06-01',
+    });
+    expect(aeratedOld.taxes.find((t) => t.type === IndiaTaxHead.IGST)?.rate).toBe(28);
+    expect(aeratedOld.taxes.find((t) => t.type === IndiaTaxHead.CESS)?.amount.amount).toBe(120);
+
+    const aeratedNew = fullTax.calculate({
+      seller: { gstin: KA_GSTIN },
+      buyer: { gstin: MH_GSTIN },
+      items: [{ type: 'PRODUCT', hsn: '22021010', amount: { amount: 1000, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+      calculationDate: '2026-04-01',
+    });
+    expect(aeratedNew.taxes.find((t) => t.type === IndiaTaxHead.IGST)?.rate).toBe(40);
+    expect(aeratedNew.taxes.find((t) => t.type === IndiaTaxHead.CESS)).toBeUndefined();
+
+    // Coal 2701 bundled fixed cess Rs.400/tonne pre-2025-09-22 -> 18% post
+    const coalOld = fullTax.calculate({
+      seller: { gstin: KA_GSTIN },
+      buyer: { gstin: MH_GSTIN },
+      items: [{ type: 'PRODUCT', hsn: '2701', amount: { amount: 2000, currency: 'INR' }, quantity: 3, pricingMode: PricingMode.EXCLUSIVE }],
+      calculationDate: '2025-06-01',
+    });
+    expect(coalOld.taxes.find((t) => t.type === IndiaTaxHead.IGST)?.amount.amount).toBe(300);
+    expect(coalOld.taxes.find((t) => t.type === IndiaTaxHead.CESS)?.amount.amount).toBe(1200);
+
+    // Ambiguous cigarette sub-heading 240220 refuses to guess Cess = 0
+    expectCode(
+      () =>
+        fullTax.calculate({
+          seller: { gstin: KA_GSTIN },
+          buyer: { gstin: MH_GSTIN },
+          items: [{ type: 'PRODUCT', hsn: '240220', amount: { amount: 1000, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+          calculationDate: '2025-06-01',
+        }),
+      TaxEngineErrorCode.AMBIGUOUS_TAX_CLASSIFICATION,
+    );
+  });
 });

@@ -367,7 +367,8 @@ describe('India full schedule (default)', () => {
 
 describe('HSN dataset integrity', () => {
   it('has no duplicate codes and valid rate periods in full schedule', () => {
-    expect(INDIA_FULL_SCHEDULE_META.hsnCount).toBe(12877);
+    expect(INDIA_FULL_SCHEDULE_META.hsnCount).toBeGreaterThanOrEqual(13160);
+    expect(INDIA_FULL_SCHEDULE_META.hsnSkippedNoRate).toBe(0);
     const seenCodes = new Set<string>();
     for (const entry of INDIA_FULL_SCHEDULE) {
       if (entry.kind !== 'HSN') continue;

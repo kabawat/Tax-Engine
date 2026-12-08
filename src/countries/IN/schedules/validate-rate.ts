@@ -129,7 +129,7 @@ export function assertResolvedIndiaRate(
     );
   }
 
-  // Ad-valorem cess is only valid on TAXABLE schedule rows
+  // Ad-valorem / fixed cess is only valid on TAXABLE schedule rows
   if (
     resolved.cessRatePercent !== undefined &&
     taxability !== IndiaTaxability.TAXABLE
@@ -140,6 +140,39 @@ export function assertResolvedIndiaRate(
       {
         ...details,
         cessRatePercent: resolved.cessRatePercent,
+        taxability,
+        code: resolved.code,
+        kind: resolved.kind,
+      },
+    );
+  }
+
+  if (
+    resolved.cessPerUnitAmount !== undefined &&
+    (!Number.isFinite(resolved.cessPerUnitAmount) || resolved.cessPerUnitAmount < 0)
+  ) {
+    reject(
+      'Resolved cessPerUnitAmount must be a non-negative finite number',
+      TaxEngineErrorCode.INVALID_TAX_RATE,
+      {
+        ...details,
+        cessPerUnitAmount: resolved.cessPerUnitAmount,
+        code: resolved.code,
+        kind: resolved.kind,
+      },
+    );
+  }
+
+  if (
+    resolved.cessPerUnitAmount !== undefined &&
+    taxability !== IndiaTaxability.TAXABLE
+  ) {
+    reject(
+      `cessPerUnitAmount is only allowed for TAXABLE rows (got ${taxability})`,
+      TaxEngineErrorCode.INVALID_TAX_RATE,
+      {
+        ...details,
+        cessPerUnitAmount: resolved.cessPerUnitAmount,
         taxability,
         code: resolved.code,
         kind: resolved.kind,
@@ -217,6 +250,8 @@ export function validateIndiaGstRateWithSchedule(
           taxability: first.taxability,
           effectiveFrom: first.effectiveFrom,
           effectiveTo: first.effectiveTo,
+          ...(first.cessRatePercent !== undefined ? { cessRatePercent: first.cessRatePercent } : {}),
+          ...(first.cessPerUnitAmount !== undefined ? { cessPerUnitAmount: first.cessPerUnitAmount } : {}),
         },
         calculationDate: input.calculationDate,
         attributes: input.attributes,

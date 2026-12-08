@@ -55,6 +55,7 @@ export interface IndiaItemInput {
   readonly deliveryState?: string;
   readonly reverseCharge?: boolean;
   readonly cessRatePercent?: number;
+  readonly cessPerUnitAmount?: number;
   readonly variantId?: string;
   readonly attributes?: IndiaConditionalTaxAttributes;
 }

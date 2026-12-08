@@ -20,7 +20,7 @@ const SHARDS_DIR = path.join(
   'shards',
 );
 
-// Compact: [rate, taxability, from, to, reverseCharge?, cessRatePercent?]
+// Compact: [rate, taxability, from, to, reverseCharge?, cessRatePercent?, cessPerUnitAmount?]
 type CompactRate = readonly [
   ratePercent: number,
   taxability: IndiaScheduleRatePeriod['taxability'],
@@ -28,6 +28,7 @@ type CompactRate = readonly [
   effectiveTo: string | null,
   reverseCharge?: boolean | null,
   cessRatePercent?: number | null,
+  cessPerUnitAmount?: number | null,
 ];
 
 type CompactVariant = readonly [
@@ -76,6 +77,9 @@ function inflateRate(rate: CompactRate): IndiaScheduleRatePeriod {
   }
   if (rate.length >= 6 && typeof rate[5] === 'number') {
     Object.assign(withFlags, { cessRatePercent: rate[5] });
+  }
+  if (rate.length >= 7 && typeof rate[6] === 'number') {
+    Object.assign(withFlags, { cessPerUnitAmount: rate[6] });
   }
   return withFlags;
 }

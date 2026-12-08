@@ -1,7 +1,7 @@
 {
     "chapter": "84",
     "kind": "HSN",
-    "count": 1618,
+    "count": 1622,
     "entries": [
         {
             "code": "8401",
@@ -20777,6 +20777,54 @@
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-11-15",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "8485",
+            "description": "MACHINES FOR ADDITIVE MANUFACTURING (3D PRINTERS)",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "84851000",
+            "description": "MACHINES FOR ADDITIVE MANUFACTURING BY METAL DEPOSIT",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "84852000",
+            "description": "MACHINES FOR ADDITIVE MANUFACTURING BY PLASTICS OR RUBBER DEPOSIT",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "84859000",
+            "description": "PARTS OF MACHINES FOR ADDITIVE MANUFACTURING",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }
             ]

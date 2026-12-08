@@ -1,0 +1,967 @@
+{
+    "chapter": "61",
+    "kind": "HSN",
+    "count": 20,
+    "entries": [
+        {
+            "code": "6101",
+            "description": "MENS OR BOYS OVERCOATS, CAR-COATS, CAPES, CLOAKS, ANORAKS, WIND-CHEATERS, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6102",
+            "description": "WOMENS OR GIRLS OVERCOATS, CAR-COATS, CAPES, CLOAKS, ANORAKS, WIND-CHEATERS, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6103",
+            "description": "MENS OR BOYS SUITS, ENSEMBLES, JACKETS, BLAZERS, TROUSERS, BIB AND BRACE OVERALLS, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6104",
+            "description": "WOMENS OR GIRLS SUITS, ENSEMBLES, JACKETS, BLAZERS, DRESSES, SKIRTS, TROUSERS, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6105",
+            "description": "MENS OR BOYS SHIRTS, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6106",
+            "description": "WOMENS OR GIRLS BLOUSES, SHIRTS AND SHIRT-BLOUSES, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6107",
+            "description": "MENS OR BOYS UNDERPANTS, BRIEFS, NIGHTSHIRTS, PYJAMAS, BATHROBES, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6108",
+            "description": "WOMENS OR GIRLS SLIPS, PETTICOATS, BRIEFS, PANTIES, NIGHTDRESSES, PYJAMAS, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6109",
+            "description": "T-SHIRTS, SINGLETS AND OTHER VESTS, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "61091000",
+            "description": "T-SHIRTS, SINGLETS AND OTHER VESTS, KNITTED OR CROCHETED OF COTTON",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "61099010",
+            "description": "T-SHIRTS, SINGLETS AND OTHER VESTS OF SYNTHETIC FIBRES",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "61099090",
+            "description": "T-SHIRTS, SINGLETS AND OTHER VESTS OF OTHER TEXTILE MATERIALS",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6110",
+            "description": "JERSEYS, PULLOVERS, CARDIGANS, WAISTCOATS AND SIMILAR ARTICLES, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6111",
+            "description": "BABIES GARMENTS AND CLOTHING ACCESSORIES, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6112",
+            "description": "TRACK SUITS, SKI SUITS AND SWIMWEAR, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6113",
+            "description": "GARMENTS, MADE UP OF KNITTED OR CROCHETED FABRICS OF HEADING 5903, 5906 OR 5907",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6114",
+            "description": "OTHER GARMENTS, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6115",
+            "description": "PANTY HOSE, TIGHTS, STOCKINGS, SOCKS AND OTHER HOSIERY, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6116",
+            "description": "GLOVES, MITTENS AND MITTS, KNITTED OR CROCHETED",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6117",
+            "description": "OTHER MADE UP CLOTHING ACCESSORIES, KNITTED OR CROCHETED; KNITTED OR CROCHETED PARTS OF GARMENTS",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

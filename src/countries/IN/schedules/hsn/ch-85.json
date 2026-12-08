@@ -1,7 +1,7 @@
 {
     "chapter": "85",
     "kind": "HSN",
-    "count": 918,
+    "count": 924,
     "entries": [
         {
             "code": "8501",
@@ -5472,6 +5472,42 @@
         {
             "code": "85238090",
             "description": "DISCS, TAPES, SOLID-STATE NON-VOLATILE STORAGE DEVICES, SMART CARDS AND OTHER MEDIA FOR THE RECORDING OF SOUND OR OF OTHER PHENOMENA, WHETHER OR NOT RECORDED, INCLUDING MATRICES AND MASTERS PRODUCTION OF DISCS, BUT EXCLUDING PRODUCTS OF CHAPTER 37 - OTHER",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "8524",
+            "description": "FLAT PANEL DISPLAY MODULES, WHETHER OR NOT INCORPORATING TOUCH-SENSITIVE SCREENS",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "85241100",
+            "description": "FLAT PANEL DISPLAY MODULES WITHOUT DRIVERS OR CONTROL CIRCUITS - OF LIQUID CRYSTALS",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "85249100",
+            "description": "OTHER FLAT PANEL DISPLAY MODULES - OF LIQUID CRYSTALS",
             "rateHistory": [
                 {
                     "ratePercent": 18,
@@ -11460,6 +11496,42 @@
         {
             "code": "85489000",
             "description": "WASTE AND SCRAP OF PRIMARY CELLS, PRIMARY BATTERIES AND ELECTRIC ACCUMULATORS; SPENT PRIMARY CELLS, SPENT PRIMARY BATTERIES AND SPENT ELECTRIC CCUMULATORS; ELECTRICAL PARTS OF MACHINERY OR APPARATUS, NOT SPECIFIED OR INCLUDED ELSEWHERE IN THIS CHAPTER - O",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "8549",
+            "description": "ELECTRICAL AND ELECTRONIC WASTE AND SCRAP",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "85491100",
+            "description": "WASTE AND SCRAP OF PRIMARY CELLS, BATTERIES AND ELECTRIC ACCUMULATORS",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "85499900",
+            "description": "OTHER ELECTRICAL AND ELECTRONIC WASTE AND SCRAP",
             "rateHistory": [
                 {
                     "ratePercent": 18,

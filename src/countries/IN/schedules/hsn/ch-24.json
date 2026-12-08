@@ -1,7 +1,7 @@
 {
     "chapter": "24",
     "kind": "HSN",
-    "count": 57,
+    "count": 63,
     "entries": [
         {
             "code": "2401",
@@ -11,13 +11,55 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
+                }
+            ],
+            "variants": [
+                {
+                    "id": "UNMANUFACTURED_TOBACCO_STOPPED_CESS",
+                    "description": "Unmanufactured tobacco (bearing brand / refuse with 71% Cess pre-Feb 2026)",
+                    "isDefault": true,
+                    "notificationRef": "1/2017-CC(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 71
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "TOBACCO_LEAVES_RCM_5",
+                    "description": "Tobacco leaves (agriculturist RCM at 5%, 0% Cess)",
+                    "condition": "classification=TOBACCO_LEAVES_RCM",
+                    "notificationRef": "4/2017-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null,
+                            "reverseCharge": true,
+                            "cessRatePercent": 0
+                        }
+                    ]
                 }
             ]
         },
@@ -29,13 +71,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -47,13 +91,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -65,13 +111,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -83,13 +131,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -101,13 +151,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -119,13 +171,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -137,13 +191,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -155,13 +211,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -173,13 +231,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -191,13 +251,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -209,13 +271,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -227,13 +291,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -245,13 +311,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -263,13 +331,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -281,13 +351,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -299,13 +371,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -317,13 +391,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -335,13 +411,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -353,13 +431,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -371,13 +451,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -389,13 +471,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -407,13 +491,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -425,13 +511,176 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 21
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
+                }
+            ],
+            "variants": [
+                {
+                    "id": "CIGARS_AND_CHEROOTS",
+                    "description": "Cigars, cheroots and cigarillos (21% Cess pre-Feb 2026)",
+                    "isDefault": true,
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 21
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_NON_FILTER_UPTO_65MM",
+                    "description": "Other than filter cigarettes of length not exceeding 65 mm (5% + Rs. 2.076/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 5,
+                            "cessPerUnitAmount": 2.076
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_NON_FILTER_65_75MM",
+                    "description": "Other than filter cigarettes of length >65mm up to 75mm (5% + Rs. 3.668/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 5,
+                            "cessPerUnitAmount": 3.668
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_FILTER_UPTO_65MM",
+                    "description": "Filter cigarettes of length not exceeding 65 mm (5% + Rs. 2.076/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 5,
+                            "cessPerUnitAmount": 2.076
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_FILTER_65_70MM",
+                    "description": "Filter cigarettes of length >65mm up to 70mm (5% + Rs. 2.747/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 5,
+                            "cessPerUnitAmount": 2.747
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_FILTER_70_75MM",
+                    "description": "Filter cigarettes of length >70mm up to 75mm (5% + Rs. 3.668/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 5,
+                            "cessPerUnitAmount": 3.668
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_OTHER_OVER_75MM",
+                    "description": "Other cigarettes containing tobacco (>75mm, 36% + Rs. 4.170/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 36,
+                            "cessPerUnitAmount": 4.17
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
                 }
             ]
         },
@@ -443,13 +692,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 21
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -461,13 +712,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 21
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -479,13 +732,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 21
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -497,13 +752,159 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 5,
+                    "cessPerUnitAmount": 2.076
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
+                }
+            ],
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "CIGARETTE_LENGTH_FILTER_CESS",
+            "variants": [
+                {
+                    "id": "CIG_NON_FILTER_UPTO_65MM",
+                    "description": "Other than filter cigarettes of length not exceeding 65 mm (5% + Rs. 2.076/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 5,
+                            "cessPerUnitAmount": 2.076
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_NON_FILTER_65_75MM",
+                    "description": "Other than filter cigarettes of length >65mm up to 75mm (5% + Rs. 3.668/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 5,
+                            "cessPerUnitAmount": 3.668
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_FILTER_UPTO_65MM",
+                    "description": "Filter cigarettes of length not exceeding 65 mm (5% + Rs. 2.076/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 5,
+                            "cessPerUnitAmount": 2.076
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_FILTER_65_70MM",
+                    "description": "Filter cigarettes of length >65mm up to 70mm (5% + Rs. 2.747/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 5,
+                            "cessPerUnitAmount": 2.747
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_FILTER_70_75MM",
+                    "description": "Filter cigarettes of length >70mm up to 75mm (5% + Rs. 3.668/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 5,
+                            "cessPerUnitAmount": 3.668
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "CIG_OTHER_OVER_75MM",
+                    "description": "Other cigarettes containing tobacco (>75mm, 36% + Rs. 4.170/stick pre-Feb 2026)",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 36,
+                            "cessPerUnitAmount": 4.17
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0,
+                            "cessPerUnitAmount": 0
+                        }
+                    ]
                 }
             ]
         },
@@ -515,13 +916,17 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 5,
+                    "cessPerUnitAmount": 2.076
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -533,13 +938,17 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 5,
+                    "cessPerUnitAmount": 2.076
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -551,13 +960,17 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 5,
+                    "cessPerUnitAmount": 2.747
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -569,13 +982,17 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 5,
+                    "cessPerUnitAmount": 3.668
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -587,13 +1004,17 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 36,
+                    "cessPerUnitAmount": 4.17
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -605,13 +1026,17 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 36,
+                    "cessPerUnitAmount": 4.17
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -623,13 +1048,17 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 12.5,
+                    "cessPerUnitAmount": 4.006
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -641,13 +1070,17 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 12.5,
+                    "cessPerUnitAmount": 4.006
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -659,13 +1092,17 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 12.5,
+                    "cessPerUnitAmount": 4.006
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -677,13 +1114,17 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 12.5,
+                    "cessPerUnitAmount": 4.006
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -695,13 +1136,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 160
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ],
             "variants": [
@@ -709,19 +1152,21 @@
                     "id": "MANUFACTURED_TOBACCO_GENERAL",
                     "description": "Other manufactured tobacco, chewing tobacco, zarda, snuff, hookah/gudaku",
                     "isDefault": true,
-                    "notificationRef": "9/2025-CT(R) Sch III",
+                    "notificationRef": "19/2025-CT(R) Sch III",
                     "rateHistory": [
                         {
                             "ratePercent": 28,
                             "taxability": "TAXABLE",
                             "effectiveFrom": "2017-07-01",
-                            "effectiveTo": "2025-09-21"
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 160
                         },
                         {
                             "ratePercent": 40,
                             "taxability": "TAXABLE",
-                            "effectiveFrom": "2025-09-22",
-                            "effectiveTo": null
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0
                         }
                     ]
                 },
@@ -735,13 +1180,37 @@
                             "ratePercent": 28,
                             "taxability": "TAXABLE",
                             "effectiveFrom": "2017-07-01",
-                            "effectiveTo": "2025-09-21"
+                            "effectiveTo": "2025-09-21",
+                            "cessRatePercent": 0
                         },
                         {
                             "ratePercent": 18,
                             "taxability": "TAXABLE",
                             "effectiveFrom": "2025-09-22",
-                            "effectiveTo": null
+                            "effectiveTo": null,
+                            "cessRatePercent": 0
+                        }
+                    ]
+                },
+                {
+                    "id": "GUTKHA_204_CESS",
+                    "description": "Pan masala containing tobacco (Gutkha)",
+                    "condition": "classification=GUTKHA",
+                    "notificationRef": "1/2017-CC(R) / 19/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 28,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2026-01-31",
+                            "cessRatePercent": 204
+                        },
+                        {
+                            "ratePercent": 40,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2026-02-01",
+                            "effectiveTo": null,
+                            "cessRatePercent": 0
                         }
                     ]
                 }
@@ -755,13 +1224,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 72
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -773,13 +1244,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 72
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -791,13 +1264,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 72
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -809,13 +1284,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 290
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -827,13 +1304,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 290
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -845,13 +1324,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0
                 },
                 {
-                    "ratePercent": 40,
+                    "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -863,13 +1344,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0
                 },
                 {
-                    "ratePercent": 40,
+                    "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -881,13 +1364,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 290
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -899,13 +1384,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 72
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -917,13 +1404,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 160
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -935,13 +1424,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 160
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -953,13 +1444,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 160
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -971,13 +1464,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 160
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -989,13 +1484,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 160
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -1007,13 +1504,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 160
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -1025,13 +1524,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 160
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -1043,13 +1544,15 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 160
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -1061,13 +1564,135 @@
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 204
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
+                }
+            ]
+        },
+        {
+            "code": "2404",
+            "description": "PRODUCTS CONTAINING TOBACCO, RECONSTITUTED TOBACCO, NICOTINE, OR TOBACCO OR NICOTINE SUBSTITUTES, INTENDED FOR INHALATION WITHOUT COMBUSTION",
+            "rateHistory": [
+                {
+                    "ratePercent": 28,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2022-01-01",
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
+                },
+                {
+                    "ratePercent": 40,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
+                }
+            ]
+        },
+        {
+            "code": "24041100",
+            "description": "PRODUCTS FOR INHALATION WITHOUT COMBUSTION CONTAINING TOBACCO OR RECONSTITUTED TOBACCO",
+            "rateHistory": [
+                {
+                    "ratePercent": 28,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2022-01-01",
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
+                },
+                {
+                    "ratePercent": 40,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
+                }
+            ]
+        },
+        {
+            "code": "24041200",
+            "description": "PRODUCTS FOR INHALATION WITHOUT COMBUSTION CONTAINING NICOTINE",
+            "rateHistory": [
+                {
+                    "ratePercent": 28,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2022-01-01",
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
+                },
+                {
+                    "ratePercent": 40,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
+                }
+            ]
+        },
+        {
+            "code": "24041900",
+            "description": "OTHER PRODUCTS CONTAINING TOBACCO OR NICOTINE SUBSTITUTES FOR INHALATION WITHOUT COMBUSTION",
+            "rateHistory": [
+                {
+                    "ratePercent": 28,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2022-01-01",
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
+                },
+                {
+                    "ratePercent": 40,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
+                }
+            ]
+        },
+        {
+            "code": "24049100",
+            "description": "OTHER NICOTINE CONTAINING PRODUCTS FOR ORAL APPLICATION",
+            "rateHistory": [
+                {
+                    "ratePercent": 28,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2022-01-01",
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
+                },
+                {
+                    "ratePercent": 40,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
+                }
+            ]
+        },
+        {
+            "code": "24049900",
+            "description": "OTHER NICOTINE CONTAINING PRODUCTS NOT INTENDED FOR COMBUSTION",
+            "rateHistory": [
+                {
+                    "ratePercent": 28,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2022-01-01",
+                    "effectiveTo": "2026-01-31",
+                    "cessRatePercent": 71
+                },
+                {
+                    "ratePercent": 40,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-02-01",
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         }

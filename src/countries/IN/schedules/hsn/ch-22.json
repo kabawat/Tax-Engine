@@ -185,13 +185,15 @@
                             "ratePercent": 28,
                             "taxability": "TAXABLE",
                             "effectiveFrom": "2017-07-01",
-                            "effectiveTo": "2025-09-21"
+                            "effectiveTo": "2025-09-21",
+                            "cessRatePercent": 12
                         },
                         {
                             "ratePercent": 40,
                             "taxability": "TAXABLE",
                             "effectiveFrom": "2025-09-22",
-                            "effectiveTo": null
+                            "effectiveTo": null,
+                            "cessRatePercent": 0
                         }
                     ]
                 }
@@ -206,14 +208,16 @@
                 {
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2021-10-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 12
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -224,14 +228,16 @@
                 {
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2021-10-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 12
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -242,14 +248,16 @@
                 {
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2021-10-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 12
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -260,14 +268,16 @@
                 {
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2021-10-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 12
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -278,14 +288,16 @@
                 {
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2021-10-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 12
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -296,14 +308,16 @@
                 {
                     "ratePercent": 28,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2021-10-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 12
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -314,14 +328,16 @@
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
-                    "effectiveFrom": "2017-11-15",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 12
                 },
                 {
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0
                 }
             ]
         },
@@ -367,13 +383,15 @@
                             "ratePercent": 28,
                             "taxability": "TAXABLE",
                             "effectiveFrom": "2017-07-01",
-                            "effectiveTo": "2025-09-21"
+                            "effectiveTo": "2025-09-21",
+                            "cessRatePercent": 12
                         },
                         {
                             "ratePercent": 40,
                             "taxability": "TAXABLE",
                             "effectiveFrom": "2025-09-22",
-                            "effectiveTo": null
+                            "effectiveTo": null,
+                            "cessRatePercent": 0
                         }
                     ]
                 }

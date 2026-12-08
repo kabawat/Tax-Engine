@@ -1,7 +1,7 @@
 {
     "chapter": "50",
     "kind": "HSN",
-    "count": 32,
+    "count": 34,
     "entries": [
         {
             "code": "5001",
@@ -270,6 +270,30 @@
         {
             "code": "50040090",
             "description": "SILK YARN (OTHER THAN YARN SPUN FROM SILK WASTE) NOT PUT UP FOR RETAIL SALE SILK YARN (OTHER THAN YARN SPUN FROM SILK WASTE) NOT PUT UP FOR RETAIL SALE : OTHER",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "5005",
+            "description": "YARN SPUN FROM SILK WASTE, NOT PUT UP FOR RETAIL SALE",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "5006",
+            "description": "SILK YARN AND YARN SPUN FROM SILK WASTE, PUT UP FOR RETAIL SALE; SILK-WORM GUT",
             "rateHistory": [
                 {
                     "ratePercent": 5,

@@ -4,6 +4,7 @@ import { isUnionTerritoryWithUtgst, normalizeIndiaState } from './states.js';
 export interface TaxHeadSpec {
   readonly type: IndiaTaxHeadType;
   readonly ratePercent: number;
+  readonly fixedPerUnit?: number;
 }
 
 export function selectIndiaTaxHeads(options: {
@@ -34,17 +35,29 @@ export function selectIndiaTaxHeads(options: {
   return [{ type: IndiaTaxHead.IGST, ratePercent: total }];
 }
 
-// Append ad-valorem CESS when schedule cessRatePercent > 0 (GST heads unchanged)
+// Append ad-valorem and/or fixed per-unit CESS when > 0 (GST heads unchanged)
 export function withIndiaCessHead(
   heads: readonly TaxHeadSpec[],
   cessRatePercent: number | undefined,
+  cessPerUnitAmount?: number | undefined,
 ): readonly TaxHeadSpec[] {
-  if (
-    cessRatePercent === undefined ||
-    !Number.isFinite(cessRatePercent) ||
-    cessRatePercent <= 0
-  ) {
+  const hasRate =
+    cessRatePercent !== undefined &&
+    Number.isFinite(cessRatePercent) &&
+    cessRatePercent > 0;
+  const hasFixed =
+    cessPerUnitAmount !== undefined &&
+    Number.isFinite(cessPerUnitAmount) &&
+    cessPerUnitAmount > 0;
+  if (!hasRate && !hasFixed) {
     return heads;
   }
-  return [...heads, { type: IndiaTaxHead.CESS, ratePercent: cessRatePercent }];
+  return [
+    ...heads,
+    {
+      type: IndiaTaxHead.CESS,
+      ratePercent: hasRate ? cessRatePercent : 0,
+      ...(hasFixed ? { fixedPerUnit: cessPerUnitAmount } : {}),
+    },
+  ];
 }

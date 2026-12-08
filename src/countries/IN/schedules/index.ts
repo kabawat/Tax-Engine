@@ -20,6 +20,7 @@ export interface IndiaScheduleRatePeriod {
   readonly effectiveTo: string | null;
   readonly reverseCharge?: boolean;
   readonly cessRatePercent?: number;
+  readonly cessPerUnitAmount?: number;
 }
 
 export interface IndiaScheduleVariant {
@@ -57,6 +58,7 @@ export interface ResolvedIndiaScheduleVariant {
   readonly effectiveTo: string | null;
   readonly reverseCharge?: boolean;
   readonly cessRatePercent?: number;
+  readonly cessPerUnitAmount?: number;
 }
 
 // Schedule row resolved for a calculation date
@@ -70,6 +72,7 @@ export interface ResolvedIndiaScheduleEntry {
   readonly effectiveTo: string | null;
   readonly reverseCharge?: boolean;
   readonly cessRatePercent?: number;
+  readonly cessPerUnitAmount?: number;
   readonly variantId?: string;
   readonly variantDescription?: string;
   readonly notificationRef?: string;
@@ -150,6 +153,9 @@ export function resolveScheduleVariantsForDate(
       ...(period.cessRatePercent !== undefined
         ? { cessRatePercent: period.cessRatePercent }
         : {}),
+      ...(period.cessPerUnitAmount !== undefined
+        ? { cessPerUnitAmount: period.cessPerUnitAmount }
+        : {}),
     });
   }
   return out;
@@ -174,6 +180,9 @@ function toResolvedEntry(
       : {}),
     ...((selectedVariant?.cessRatePercent ?? period.cessRatePercent) !== undefined
       ? { cessRatePercent: selectedVariant?.cessRatePercent ?? period.cessRatePercent }
+      : {}),
+    ...((selectedVariant?.cessPerUnitAmount ?? period.cessPerUnitAmount) !== undefined
+      ? { cessPerUnitAmount: selectedVariant?.cessPerUnitAmount ?? period.cessPerUnitAmount }
       : {}),
     ...(selectedVariant !== undefined
       ? {
@@ -254,7 +263,9 @@ export function buildScheduleIndex(
   // Flag parents in custom indexes when active child entries diverge in rate or ambiguity
   const openRateKey = (e: IndiaScheduleEntry): string | undefined => {
     const cur = e.rateHistory.find((p) => p.effectiveTo === null);
-    return cur ? `${cur.ratePercent}:${cur.taxability}:${cur.cessRatePercent ?? 0}` : undefined;
+    return cur
+      ? `${cur.ratePercent}:${cur.taxability}:${cur.cessRatePercent ?? 0}:${cur.cessPerUnitAmount ?? 0}`
+      : undefined;
   };
 
   for (const entry of normalizedEntries) {
@@ -382,6 +393,7 @@ export function resolveIndiaScheduleOutcome(
         effectiveTo: matched.effectiveTo,
         ...(matched.reverseCharge !== undefined ? { reverseCharge: matched.reverseCharge } : {}),
         ...(matched.cessRatePercent !== undefined ? { cessRatePercent: matched.cessRatePercent } : {}),
+        ...(matched.cessPerUnitAmount !== undefined ? { cessPerUnitAmount: matched.cessPerUnitAmount } : {}),
       };
       return {
         status: 'RESOLVED',
@@ -406,6 +418,7 @@ export function resolveIndiaScheduleOutcome(
           effectiveTo: matched.effectiveTo,
           ...(matched.reverseCharge !== undefined ? { reverseCharge: matched.reverseCharge } : {}),
           ...(matched.cessRatePercent !== undefined ? { cessRatePercent: matched.cessRatePercent } : {}),
+          ...(matched.cessPerUnitAmount !== undefined ? { cessPerUnitAmount: matched.cessPerUnitAmount } : {}),
         };
         return {
           status: 'RESOLVED',

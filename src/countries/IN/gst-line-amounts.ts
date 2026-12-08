@@ -10,6 +10,7 @@ import {
 import { PricingMode } from '../../models/pricing-mode.js';
 import type { Money } from '../../models/money.js';
 import { RoundingMode } from '../../models/money.js';
+import { TaxEngineError, TaxEngineErrorCode } from '../../errors/TaxEngineError.js';
 import {
   fromMinorUnits,
   money,
@@ -61,21 +62,37 @@ function cessAmountFromTaxes(taxes: readonly CountryTaxLine[]): number {
   );
 }
 
+function fixedCessFromHeads(heads: readonly TaxHeadSpec[], quantity: number): number {
+  return roundAmount(
+    heads.reduce((sum, h) => sum + (h.fixedPerUnit ?? 0) * quantity, 0),
+    PRECISION,
+  );
+}
+
 function buildHeads(
   taxableAmount: number,
   heads: readonly TaxHeadSpec[],
   currency: string,
+  quantity = 1,
 ): CountryTaxLine[] {
-  return heads.map((head) => ({
-    type: head.type,
-    rate: head.ratePercent,
-    taxableBase: money(taxableAmount, currency),
-    amount: money(
-      roundAmount((taxableAmount * head.ratePercent) / 100, PRECISION),
-      currency,
-    ),
-    name: head.type,
-  }));
+  return heads.map((head) => {
+    const adValorem = (taxableAmount * head.ratePercent) / 100;
+    const fixed = (head.fixedPerUnit ?? 0) * quantity;
+    const total = roundAmount(adValorem + fixed, PRECISION);
+    return {
+      type: head.type,
+      rate: head.ratePercent,
+      taxableBase: money(taxableAmount, currency),
+      amount: money(total, currency),
+      name: head.type,
+      ...(head.fixedPerUnit !== undefined && head.fixedPerUnit > 0
+        ? {
+            fixedPerUnit: head.fixedPerUnit,
+            fixedAmount: money(roundAmount(fixed, PRECISION), currency),
+          }
+        : {}),
+    };
+  });
 }
 
 function roundingDifferenceFrom(
@@ -96,10 +113,11 @@ function exclusiveOnTaxable(
   heads: readonly TaxHeadSpec[],
   currency: string,
   originalAmount: Money,
+  quantity = 1,
   finalAmountOverride?: number,
   discount?: AppliedDiscount,
 ): IndiaGstLineAmountsResult {
-  const taxes = buildHeads(taxableAmount, heads, currency);
+  const taxes = buildHeads(taxableAmount, heads, currency, quantity);
   const gstTotal = roundAmount((taxableAmount * totalRatePercent) / 100, PRECISION);
   const cessAmount = cessAmountFromTaxes(taxes);
   const totalTax = roundAmount(gstTotal + cessAmount, PRECISION);
@@ -160,12 +178,23 @@ function inclusiveOnGross(
   heads: readonly TaxHeadSpec[],
   currency: string,
   originalAmount: Money,
+  quantity = 1,
 ): IndiaGstLineAmountsResult {
-  const { taxableAmount, totalTax } = solveInclusiveTaxable(
-    gross,
+  const fixedCess = fixedCessFromHeads(heads, quantity);
+  if (fixedCess > gross) {
+    throw new TaxEngineError('Inclusive line amount cannot be less than statutory fixed per-unit cess', {
+      code: TaxEngineErrorCode.INVALID_INPUT,
+      details: { gross, fixedCess },
+    });
+  }
+  const adValoremGross = roundAmount(gross - fixedCess, PRECISION);
+  const solved = solveInclusiveTaxable(
+    adValoremGross,
     extractRate(gstRatePercent, heads),
   );
-  const taxes = buildHeads(taxableAmount, heads, currency);
+  const taxableAmount = solved.taxableAmount;
+  const totalTax = roundAmount(gross - taxableAmount, PRECISION);
+  const taxes = buildHeads(taxableAmount, heads, currency, quantity);
   return {
     originalAmount,
     taxableAmount: money(taxableAmount, currency),
@@ -221,22 +250,32 @@ export function calculateIndiaGstLineAmounts(
     }
 
     if (input.pricingMode === PricingMode.EXCLUSIVE) {
-      return exclusiveOnTaxable(lineAmount, R, heads, currency, originalAmount);
+      return exclusiveOnTaxable(lineAmount, R, heads, currency, originalAmount, input.quantity);
     }
 
-    return inclusiveOnGross(lineAmount, R, heads, currency, originalAmount);
+    return inclusiveOnGross(lineAmount, R, heads, currency, originalAmount, input.quantity);
   }
 
   const mode = resolveDiscountMode(input.discount.mode, input.configDiscountMode);
 
   if (mode === DiscountMode.BEFORE_TAX) {
+    const fixedCess = fixedCessFromHeads(heads, input.quantity);
     let preTaxBase: number;
     if (
       input.pricingMode === PricingMode.INCLUSIVE &&
       heads.length > 0 &&
-      extractRate(R, heads) !== 0
+      (extractRate(R, heads) !== 0 || fixedCess > 0)
     ) {
-      preTaxBase = solveInclusiveTaxable(lineAmount, extractRate(R, heads)).taxableAmount;
+      if (fixedCess > lineAmount) {
+        throw new TaxEngineError('Inclusive line amount cannot be less than statutory fixed per-unit cess', {
+          code: TaxEngineErrorCode.INVALID_INPUT,
+          details: { gross: lineAmount, fixedCess },
+        });
+      }
+      preTaxBase = solveInclusiveTaxable(
+        roundAmount(lineAmount - fixedCess, PRECISION),
+        extractRate(R, heads),
+      ).taxableAmount;
     } else {
       preTaxBase = lineAmount;
     }
@@ -265,6 +304,7 @@ export function calculateIndiaGstLineAmounts(
       heads,
       currency,
       originalAmount,
+      input.quantity,
       undefined,
       discount,
     );
@@ -275,9 +315,9 @@ export function calculateIndiaGstLineAmounts(
   if (heads.length === 0) {
     taxed = zeroTaxResult(lineAmount, currency, input.pricingMode);
   } else if (input.pricingMode === PricingMode.INCLUSIVE) {
-    taxed = inclusiveOnGross(lineAmount, R, heads, currency, originalAmount);
+    taxed = inclusiveOnGross(lineAmount, R, heads, currency, originalAmount, input.quantity);
   } else {
-    taxed = exclusiveOnTaxable(lineAmount, R, heads, currency, originalAmount);
+    taxed = exclusiveOnTaxable(lineAmount, R, heads, currency, originalAmount, input.quantity);
   }
 
   const discountAmount = computeDiscountAmount(

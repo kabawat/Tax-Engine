@@ -1,0 +1,521 @@
+{
+    "chapter": "63",
+    "kind": "HSN",
+    "count": 12,
+    "entries": [
+        {
+            "code": "6301",
+            "description": "BLANKETS AND TRAVELLING RUGS",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6302",
+            "description": "BED LINEN, TABLE LINEN, TOILET LINEN AND KITCHEN LINEN",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "63022100",
+            "description": "PRINTED BED LINEN OF COTTON",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "63026000",
+            "description": "TOILET LINEN AND KITCHEN LINEN OF TERRY TOWELLING OR SIMILAR TERRY FABRICS OF COTTON",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6303",
+            "description": "CURTAINS (INCLUDING DRAPES) AND INTERIOR BLINDS; CURTAIN OR BED VALANCES",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6304",
+            "description": "OTHER FURNISHING ARTICLES, EXCLUDING THOSE OF HEADING 9404",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6305",
+            "description": "SACKS AND BAGS, OF A KIND USED FOR THE PACKING OF GOODS",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "NATURAL_FIBRE_5_VS_FIBC_PLASTIC_18",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "NATURAL_FIBRE_SACK",
+                    "description": "Sacks and bags of cotton, jute or natural textile fibres (<= threshold)",
+                    "condition": "classification=NATURAL_FIBRE_SACK",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "PLASTIC_FIBC_SACK",
+                    "description": "Flexible Intermediate Bulk Containers (FIBC) and sacks of polyethylene/polypropylene strip",
+                    "condition": "classification=PLASTIC_FIBC_SACK",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6306",
+            "description": "TARPAULINS, AWNINGS AND SUNBLINDS; TENTS; SAILS FOR BOATS, SAILBOARDS OR LANDCRAFT; CAMPING GOODS",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6307",
+            "description": "OTHER MADE UP ARTICLES, INCLUDING DRESS PATTERNS",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "RAKHI_NON_PRECIOUS",
+                    "description": "Rakhi (other than those made of precious/semi-precious stones)",
+                    "condition": "classification=RAKHI_NON_PRECIOUS",
+                    "notificationRef": "10/2025-CT(R)",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 0,
+                            "taxability": "EXEMPT",
+                            "effectiveFrom": "2018-07-27",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6308",
+            "description": "SETS CONSISTING OF WOVEN FABRIC AND YARN, WHETHER OR NOT WITH ACCESSORIES, FOR MAKING UP INTO RUGS, TAPESTRIES, EMBROIDERED TABLE CLOTHS",
+            "resolutionStatus": "AMBIGUOUS",
+            "ambiguousReason": "APPAREL_VALUE_THRESHOLD",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ],
+            "variants": [
+                {
+                    "id": "APPAREL_UPTO_THRESHOLD",
+                    "description": "Apparel / made-up articles up to threshold (<= Rs.1000 pre-22-Sep-2025; <= Rs.2500 from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch I",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 5,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": null
+                        }
+                    ]
+                },
+                {
+                    "id": "APPAREL_ABOVE_THRESHOLD",
+                    "description": "Apparel / made-up articles above threshold (> Rs.1000 at 12% pre-22-Sep-2025; > Rs.2500 at 18% from 22-Sep-2025)",
+                    "notificationRef": "9/2025-CT(R) Sch II",
+                    "rateHistory": [
+                        {
+                            "ratePercent": 12,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2017-07-01",
+                            "effectiveTo": "2025-09-21"
+                        },
+                        {
+                            "ratePercent": 18,
+                            "taxability": "TAXABLE",
+                            "effectiveFrom": "2025-09-22",
+                            "effectiveTo": null
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "code": "6309",
+            "description": "WORN CLOTHING AND OTHER WORN ARTICLES",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "6310",
+            "description": "USED OR NEW RAGS, SCRAP TWINE, CORDAGE, ROPE AND CABLES AND WORN OUT ARTICLES OF TWINE, CORDAGE, ROPE OR CABLES OF TEXTILE MATERIALS",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        }
+    ]
+}

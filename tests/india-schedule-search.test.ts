@@ -3,6 +3,7 @@ import {
   searchIndiaSchedule,
   paginateIndiaSchedule,
   INDIA_FULL_SCHEDULE_INDEX,
+  INDIA_FULL_SCHEDULE_META,
 } from '../src/in/schedule.js';
 import { buildScheduleIndex } from '../src/countries/IN/schedules/index.js';
 import { IndiaTaxability } from '../src/countries/IN/types.js';
@@ -13,12 +14,13 @@ import {
 
 describe('searchIndiaSchedule and paginateIndiaSchedule', () => {
   it('paginates full schedule without query parameters', () => {
+    const expectedTotal = INDIA_FULL_SCHEDULE_META.hsnCount + INDIA_FULL_SCHEDULE_META.sacCount;
     const page1 = searchIndiaSchedule({ page: 1, limit: 10 });
     expect(page1.items).toHaveLength(10);
-    expect(page1.total).toBe(13445);
+    expect(page1.total).toBe(expectedTotal);
     expect(page1.page).toBe(1);
     expect(page1.limit).toBe(10);
-    expect(page1.totalPages).toBe(Math.ceil(13445 / 10));
+    expect(page1.totalPages).toBe(Math.ceil(expectedTotal / 10));
     expect(page1.hasNextPage).toBe(true);
     expect(page1.hasPreviousPage).toBe(false);
 
@@ -98,7 +100,7 @@ describe('searchIndiaSchedule and paginateIndiaSchedule', () => {
     }
 
     const hsnRes = searchIndiaSchedule({ kind: 'HSN', limit: 20 });
-    expect(hsnRes.total).toBe(12877);
+    expect(hsnRes.total).toBe(INDIA_FULL_SCHEDULE_META.hsnCount);
     for (const item of hsnRes.items) {
       expect(item.kind).toBe('HSN');
     }

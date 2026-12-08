@@ -18,7 +18,7 @@ const TAXABILITIES = new Set([
   'ZERO_RATED',
 ]);
 
-/** @typedef {{ ratePercent: number, taxability: string, effectiveFrom: string, effectiveTo: string | null, reverseCharge?: boolean, cessRatePercent?: number }} RatePeriod */
+/** @typedef {{ ratePercent: number, taxability: string, effectiveFrom: string, effectiveTo: string | null, reverseCharge?: boolean, cessRatePercent?: number, cessPerUnitAmount?: number }} RatePeriod */
 /** @typedef {{ code: string, description?: string, rateHistory: RatePeriod[] }} SourceEntry */
 
 function fail(message) {
@@ -102,6 +102,15 @@ function assertRateHistoryIntegrity(kind, code, history) {
         fail(`${kind} ${code}: cessRatePercent must be a non-negative finite number`);
       }
     }
+    if (period.cessPerUnitAmount !== undefined) {
+      if (
+        typeof period.cessPerUnitAmount !== 'number' ||
+        !Number.isFinite(period.cessPerUnitAmount) ||
+        period.cessPerUnitAmount < 0
+      ) {
+        fail(`${kind} ${code}: cessPerUnitAmount must be a non-negative finite number`);
+      }
+    }
   }
   const sorted = [...history].sort((a, b) =>
     a.effectiveFrom < b.effectiveFrom ? -1 : a.effectiveFrom > b.effectiveFrom ? 1 : 0,
@@ -132,7 +141,8 @@ function encodeRates(history) {
     ];
     const hasRcm = period.reverseCharge !== undefined;
     const hasCess = period.cessRatePercent !== undefined;
-    if (hasRcm || hasCess) {
+    const hasFixedCess = period.cessPerUnitAmount !== undefined;
+    if (hasRcm || hasCess || hasFixedCess) {
       if (period.reverseCharge === true) {
         row.push(true);
       } else if (period.reverseCharge === false) {
@@ -140,8 +150,11 @@ function encodeRates(history) {
       } else {
         row.push(null);
       }
-      if (hasCess) {
-        row.push(period.cessRatePercent);
+      if (hasCess || hasFixedCess) {
+        row.push(hasCess ? period.cessRatePercent : null);
+      }
+      if (hasFixedCess) {
+        row.push(period.cessPerUnitAmount);
       }
     }
     rates.push(row);
@@ -201,7 +214,7 @@ function latestOpenRateSignature(entry) {
   if (!Array.isArray(entry.rateHistory) || entry.rateHistory.length === 0) return null;
   const open = entry.rateHistory.find((p) => p.effectiveTo === null);
   if (!open) return null;
-  return `${open.ratePercent}:${open.taxability}:${open.cessRatePercent ?? 0}`;
+  return `${open.ratePercent}:${open.taxability}:${open.cessRatePercent ?? 0}:${open.cessPerUnitAmount ?? 0}`;
 }
 
 function computeMixedChildCodes(entries) {

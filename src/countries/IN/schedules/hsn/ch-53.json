@@ -1,7 +1,7 @@
 {
     "chapter": "53",
     "kind": "HSN",
-    "count": 53,
+    "count": 56,
     "entries": [
         {
             "code": "5301",
@@ -450,6 +450,42 @@
         {
             "code": "53059090",
             "description": "COCONUT, ABACA (MANILA HEMP OR MUSA TEXTILIS NEE), RAMIE AND OTHER VEGETABLE TEXTILE FIBRES, NOT ELSEWHERE SPECIFIED OR INCLUDED, RAW OR PROCESSED BUT NOT SPUN; TOW, NOILS AND WASTE OF THESE FIBRES (INCLUDING YARN WASTE AND GARNETTED STOCK) OTHER :OTHER",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "5306",
+            "description": "FLAX YARN",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "5307",
+            "description": "YARN OF JUTE OR OF OTHER TEXTILE BAST FIBRES OF HEADING 5303",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "5308",
+            "description": "YARN OF OTHER VEGETABLE TEXTILE FIBRES; PAPER YARN",
             "rateHistory": [
                 {
                     "ratePercent": 5,

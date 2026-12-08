@@ -96,6 +96,22 @@ function validateIndiaItem(item: IndiaItemInput, index: number): void {
       field: field('quantity'),
     });
   }
+  if (
+    item.cessRatePercent !== undefined &&
+    (!Number.isFinite(item.cessRatePercent) || item.cessRatePercent < 0)
+  ) {
+    reject('item.cessRatePercent must be a non-negative finite number', {
+      field: field('cessRatePercent'),
+    });
+  }
+  if (
+    item.cessPerUnitAmount !== undefined &&
+    (!Number.isFinite(item.cessPerUnitAmount) || item.cessPerUnitAmount < 0)
+  ) {
+    reject('item.cessPerUnitAmount must be a non-negative finite number', {
+      field: field('cessPerUnitAmount'),
+    });
+  }
 }
 
 function validateIndiaInput(input: IndiaTaxInput): void {
@@ -341,6 +357,8 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
           taxability: first.taxability,
           effectiveFrom: first.effectiveFrom,
           effectiveTo: first.effectiveTo,
+          ...(first.cessRatePercent !== undefined ? { cessRatePercent: first.cessRatePercent } : {}),
+          ...(first.cessPerUnitAmount !== undefined ? { cessPerUnitAmount: first.cessPerUnitAmount } : {}),
         };
         const condMatch = applyConditionalIndiaTaxRules({
           resolved: candidateBase,
@@ -543,6 +561,7 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
     }
 
     const effectiveCessRate = item.cessRatePercent ?? schedule.cessRatePercent;
+    const effectiveCessPerUnit = item.cessPerUnitAmount ?? schedule.cessPerUnitAmount;
     const heads = withIndiaCessHead(
       selectIndiaTaxHeads({
         supplierState: seller.state,
@@ -551,6 +570,7 @@ export class IndiaGSTEngine implements CountryTaxCalculator<IndiaTaxInput> {
         ...(charge.forceInterState === true ? { forceInterState: true } : {}),
       }),
       effectiveCessRate,
+      effectiveCessPerUnit,
     );
 
     if (heads.length === 0) {

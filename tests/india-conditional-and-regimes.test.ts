@@ -8,6 +8,7 @@ import {
   LiabilityParty,
   PricingMode,
   Tax,
+  TaxEngineErrorCode,
 } from '../src/index.js';
 import { applyConditionalIndiaTaxRules, INDIA_FULL_SCHEDULE_INDEX, resolveScheduleEntry } from '../src/in/schedule.js';
 
@@ -274,5 +275,101 @@ describe('India conditional tax rules and cess overrides', () => {
     expect(rcm.chargeMode).toBe(ChargeMode.REVERSE_CHARGE);
     expect(rcm.liabilityParty).toBe(LiabilityParty.BUYER);
     expect(rcm.totalTax.amount).toBe(50);
+  });
+
+  it('resolves chapters 06, 29, 60-63, skipped active headings, and keeps chapter 77 excluded', () => {
+    // Chapter 06: 0% EXEMPT
+    const plant = engine.calculate({
+      seller: { gstin: MH_SELLER },
+      buyer: { gstin: MH_BUYER },
+      calculationDate: '2026-04-01',
+      items: [{ type: 'PRODUCT', hsn: '06031100', amount: { amount: 500, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+    });
+    expect(plant.taxability).toBe(IndiaTaxability.EXEMPT);
+    expect(plant.totalTax.amount).toBe(0);
+
+    // Chapter 29: Organic chemicals (18% general, 5% menthol 29061110, 5% gibberellic acid)
+    const phenol = engine.calculate({
+      seller: { gstin: MH_SELLER },
+      buyer: { gstin: MH_BUYER },
+      calculationDate: '2026-04-01',
+      items: [{ type: 'PRODUCT', hsn: '2907', amount: { amount: 1000, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+    });
+    expect(phenol.totalTax.amount).toBe(180);
+
+    const menthol = engine.calculate({
+      seller: { gstin: MH_SELLER },
+      buyer: { gstin: MH_BUYER },
+      calculationDate: '2026-04-01',
+      items: [{ type: 'PRODUCT', hsn: '29061110', amount: { amount: 1000, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+    });
+    expect(menthol.totalTax.amount).toBe(50);
+
+    // Chapter 60: Knitted fabrics 5%
+    const knitFabric = engine.calculate({
+      seller: { gstin: MH_SELLER },
+      buyer: { gstin: MH_BUYER },
+      calculationDate: '2026-04-01',
+      items: [{ type: 'PRODUCT', hsn: '6001', amount: { amount: 1000, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+    });
+    expect(knitFabric.totalTax.amount).toBe(50);
+
+    // Chapters 61-63: Apparel Rs.2500 threshold post-2025-09-22 vs Rs.1000 pre-2025-09-22
+    const tshirtLow = engine.calculate({
+      seller: { gstin: MH_SELLER },
+      buyer: { gstin: MH_BUYER },
+      calculationDate: '2026-04-01',
+      items: [{ type: 'PRODUCT', hsn: '6109', amount: { amount: 1800, currency: 'INR' }, quantity: 2, pricingMode: PricingMode.EXCLUSIVE }],
+    });
+    expect(tshirtLow.totalTax.amount).toBe(180); // 5% of 3600
+
+    const suitHigh = engine.calculate({
+      seller: { gstin: MH_SELLER },
+      buyer: { gstin: MH_BUYER },
+      calculationDate: '2026-04-01',
+      items: [{ type: 'PRODUCT', hsn: '6203', amount: { amount: 3000, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+    });
+    expect(suitHigh.totalTax.amount).toBe(540); // 18% of 3000
+
+    const pre2025Shirt = engine.calculate({
+      seller: { gstin: MH_SELLER },
+      buyer: { gstin: MH_BUYER },
+      calculationDate: '2025-06-01',
+      items: [{ type: 'PRODUCT', hsn: '6205', amount: { amount: 1500, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+    });
+    expect(pre2025Shirt.totalTax.amount).toBe(180); // 12% pre-Sep 2025 above Rs.1000
+
+    const rakhi = engine.calculate({
+      seller: { gstin: MH_SELLER },
+      buyer: { gstin: MH_BUYER },
+      calculationDate: '2026-04-01',
+      items: [{ type: 'PRODUCT', hsn: '6307', attributes: { classification: 'RAKHI_NON_PRECIOUS' }, amount: { amount: 200, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+    });
+    expect(rakhi.taxability).toBe(IndiaTaxability.EXEMPT);
+
+    // Previously skipped active headings + 2709 NON_GST + 8806 drone + 8549 e-waste
+    const crude = engine.calculate({
+      seller: { gstin: MH_SELLER },
+      buyer: { gstin: MH_BUYER },
+      calculationDate: '2026-04-01',
+      items: [{ type: 'PRODUCT', hsn: '2709', amount: { amount: 5000, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+    });
+    expect(crude.taxability).toBe(IndiaTaxability.NON_GST);
+    expect(crude.totalTax.amount).toBe(0);
+
+    for (const [hsn, expectedRate] of [['3902', 18], ['5402', 5], ['5501', 5], ['7209', 18], ['8102', 18], ['8485', 18], ['8524', 18], ['8549', 18], ['8806', 5]] as const) {
+      const r = resolveScheduleEntry(hsn, 'HSN', '2026-04-01', INDIA_FULL_SCHEDULE_INDEX);
+      expect(r?.ratePercent, `HSN ${hsn}`).toBe(expectedRate);
+    }
+
+    // Chapter 77 remains excluded
+    expect(() =>
+      engine.calculate({
+        seller: { gstin: MH_SELLER },
+        buyer: { gstin: MH_BUYER },
+        calculationDate: '2026-04-01',
+        items: [{ type: 'PRODUCT', hsn: '7701', amount: { amount: 100, currency: 'INR' }, quantity: 1, pricingMode: PricingMode.EXCLUSIVE }],
+      }),
+    ).toThrow(expect.objectContaining({ code: TaxEngineErrorCode.NO_RULE_FOUND }));
   });
 });

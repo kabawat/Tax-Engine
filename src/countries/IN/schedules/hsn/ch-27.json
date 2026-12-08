@@ -1,7 +1,7 @@
 {
     "chapter": "27",
     "kind": "HSN",
-    "count": 98,
+    "count": 100,
     "entries": [
         {
             "code": "2701",
@@ -11,13 +11,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -29,13 +33,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -47,13 +55,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -65,13 +77,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -83,13 +99,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -101,13 +121,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -119,13 +143,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -137,13 +165,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -155,13 +187,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -173,13 +209,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -191,13 +231,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -209,13 +253,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -227,13 +275,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -245,13 +297,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -263,13 +319,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -281,13 +341,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -299,13 +363,17 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
-                    "effectiveTo": "2025-09-21"
+                    "effectiveTo": "2025-09-21",
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 400
                 },
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
-                    "effectiveTo": null
+                    "effectiveTo": null,
+                    "cessRatePercent": 0,
+                    "cessPerUnitAmount": 0
                 }
             ]
         },
@@ -604,6 +672,30 @@
                 {
                     "ratePercent": 18,
                     "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "2709",
+            "description": "PETROLEUM OILS AND OILS OBTAINED FROM BITUMINOUS MINERALS, CRUDE",
+            "rateHistory": [
+                {
+                    "ratePercent": 0,
+                    "taxability": "NON_GST",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "27090000",
+            "description": "PETROLEUM OILS AND OILS OBTAINED FROM BITUMINOUS MINERALS, CRUDE",
+            "rateHistory": [
+                {
+                    "ratePercent": 0,
+                    "taxability": "NON_GST",
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null
                 }

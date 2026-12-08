@@ -1,7 +1,7 @@
 {
     "chapter": "88",
     "kind": "HSN",
-    "count": 34,
+    "count": 41,
     "entries": [
         {
             "code": "8801",
@@ -123,13 +123,15 @@
                             "ratePercent": 28,
                             "taxability": "TAXABLE",
                             "effectiveFrom": "2017-07-01",
-                            "effectiveTo": "2025-09-21"
+                            "effectiveTo": "2025-09-21",
+                            "cessRatePercent": 3
                         },
                         {
                             "ratePercent": 40,
                             "taxability": "TAXABLE",
                             "effectiveFrom": "2025-09-22",
-                            "effectiveTo": null
+                            "effectiveTo": null,
+                            "cessRatePercent": 0
                         }
                     ]
                 }
@@ -441,6 +443,114 @@
             "rateHistory": [
                 {
                     "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "8806",
+            "description": "UNMANNED AIRCRAFT (DRONES)",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "88061000",
+            "description": "UNMANNED AIRCRAFT DESIGNED FOR THE CARRIAGE OF PASSENGERS",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "88062100",
+            "description": "UNMANNED AIRCRAFT FOR REMOTE-CONTROLLED FLIGHT ONLY",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "88069100",
+            "description": "OTHER UNMANNED AIRCRAFT MAXIMUM TAKE-OFF WEIGHT NOT EXCEEDING 250 G",
+            "rateHistory": [
+                {
+                    "ratePercent": 18,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": "2025-09-21"
+                },
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2025-09-22",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "8807",
+            "description": "PARTS OF GOODS OF HEADING 8801, 8802 OR 8806",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "88071000",
+            "description": "PROPELLERS AND ROTORS AND PARTS THEREOF OF HEADING 8801, 8802 OR 8806",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2017-07-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "88073000",
+            "description": "OTHER PARTS OF AEROPLANES, HELICOPTERS OR UNMANNED AIRCRAFT",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2017-07-01",
                     "effectiveTo": null

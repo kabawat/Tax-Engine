@@ -23,6 +23,8 @@ export interface CountryTaxLine {
   readonly taxableBase: Money;
   readonly amount: Money;
   readonly name?: string;
+  readonly fixedPerUnit?: number;
+  readonly fixedAmount?: Money;
 }
 
 export interface TaxOutcome {

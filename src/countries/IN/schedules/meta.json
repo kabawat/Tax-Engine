@@ -3,39 +3,15 @@
     "license": "MIT",
     "attribution": "HSN/SAC dataset adapted from https://github.com/QuantumByteStudios/gst-hsn-sac-codes (MIT). Rates may lag CBIC notifications — verify before production use.",
     "effectiveFrom": "2017-07-01",
-    "generatedAt": "2026-12-03T06:37:22.134Z",
-    "hsnCount": 12877,
+    "generatedAt": "2026-12-08T18:21:05.319Z",
+    "hsnCount": 13160,
     "sacCount": 568,
-    "hsnSkippedNoRate": 40,
+    "hsnSkippedNoRate": 0,
     "sacDefaultRatePercent": 18,
     "excludedChapters": [
         {
-            "chapter": "06",
-            "reason": "Source dataset has no GST rates (igst_rate null) for all chapter 06 codes"
-        },
-        {
-            "chapter": "29",
-            "reason": "Source dataset has no GST rates (igst_rate null) for all chapter 29 codes"
-        },
-        {
-            "chapter": "60",
-            "reason": "Source dataset has no GST rates (igst_rate null) for all chapter 60 codes"
-        },
-        {
-            "chapter": "61",
-            "reason": "Source dataset has no GST rates (igst_rate null) for all chapter 61 codes"
-        },
-        {
-            "chapter": "62",
-            "reason": "Source dataset has no GST rates (igst_rate null) for all chapter 62 codes"
-        },
-        {
-            "chapter": "63",
-            "reason": "Source dataset has no GST rates (igst_rate null) for all chapter 63 codes"
-        },
-        {
             "chapter": "77",
-            "reason": "Unused HS chapter; not present in source dataset"
+            "reason": "Reserved/unused HS chapter under Customs Tariff and GST; intentionally excluded"
         }
     ],
     "chapters": [
@@ -44,6 +20,7 @@
         "03",
         "04",
         "05",
+        "06",
         "07",
         "08",
         "09",
@@ -66,6 +43,7 @@
         "26",
         "27",
         "28",
+        "29",
         "30",
         "31",
         "32",
@@ -96,6 +74,10 @@
         "57",
         "58",
         "59",
+        "60",
+        "61",
+        "62",
+        "63",
         "64",
         "65",
         "66",
