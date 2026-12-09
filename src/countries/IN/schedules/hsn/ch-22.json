@@ -436,6 +436,30 @@
             ]
         },
         {
+            "code": "22029921",
+            "description": "FRUIT PULP OR FRUIT JUICE BASED DRINKS (OTHER THAN CARBONATED) — NOTIFICATION 01/2026-CT(R) SCH I SL. 150",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-05-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "22029929",
+            "description": "OTHER FRUIT PULP OR FRUIT JUICE BASED DRINKS (NON-CARBONATED) — NOTIFICATION 01/2026-CT(R) SCH I SL. 150",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-05-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
             "code": "22029930",
             "description": "BEVERAGES CONTAINING MILK",
             "rateHistory": [
@@ -449,6 +473,30 @@
                     "ratePercent": 5,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "22029931",
+            "description": "BEVERAGES CONTAINING MILK (SPECIFIED DAIRY FORMULATIONS) — NOTIFICATION 01/2026-CT(R) SCH I SL. 151",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-05-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "22029939",
+            "description": "OTHER BEVERAGES CONTAINING MILK — NOTIFICATION 01/2026-CT(R) SCH I SL. 151",
+            "rateHistory": [
+                {
+                    "ratePercent": 5,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-05-01",
                     "effectiveTo": null
                 }
             ]
@@ -473,6 +521,30 @@
                     "ratePercent": 40,
                     "taxability": "TAXABLE",
                     "effectiveFrom": "2025-09-22",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "22029991",
+            "description": "CAFFEINATED / OTHER SPECIFIED NON-ALCOHOLIC BEVERAGES — NOTIFICATION 01/2026-CT(R) SCH III SL. 2/3",
+            "rateHistory": [
+                {
+                    "ratePercent": 40,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-05-01",
+                    "effectiveTo": null
+                }
+            ]
+        },
+        {
+            "code": "22029999",
+            "description": "OTHER NON-ALCOHOLIC BEVERAGES / AERATED OR CAFFEINATED DRINKS — NOTIFICATION 01/2026-CT(R) SCH III SL. 2/3",
+            "rateHistory": [
+                {
+                    "ratePercent": 40,
+                    "taxability": "TAXABLE",
+                    "effectiveFrom": "2026-05-01",
                     "effectiveTo": null
                 }
             ]

@@ -276,4 +276,27 @@ describe('Multi-Notification Variants, Ambiguity Refusal & Parent-Child Safety',
     expect(ambiguous.variants).toHaveLength(2);
     },
   );
+
+  it('reconciles Chapter 45 (4501-4504 at 5%, 4534 invalid) and Notification 01/2026-CT(R) 220299 subheadings effective 2026-05-01', () => {
+    for (const corkCode of ['4501', '4502', '4503', '4504']) {
+      const outcome = resolveIndiaScheduleOutcome(corkCode, 'HSN', '2026-05-01', INDIA_FULL_SCHEDULE_INDEX);
+      expect(outcome.status).toBe('RESOLVED');
+      expect(outcome.resolved?.ratePercent).toBe(5);
+    }
+    const invalid4534 = resolveIndiaScheduleOutcome('4534', 'HSN', '2026-05-01', INDIA_FULL_SCHEDULE_INDEX);
+    expect(invalid4534.status).toBe('UNRESOLVED');
+
+    for (const code5 of ['22029921', '22029929', '22029931', '22029939']) {
+      const pre = resolveIndiaScheduleOutcome(code5, 'HSN', '2026-04-30', INDIA_FULL_SCHEDULE_INDEX);
+      expect(pre.status).toBe('UNRESOLVED');
+      const post = resolveIndiaScheduleOutcome(code5, 'HSN', '2026-05-01', INDIA_FULL_SCHEDULE_INDEX);
+      expect(post.status).toBe('RESOLVED');
+      expect(post.resolved?.ratePercent).toBe(5);
+    }
+    for (const code40 of ['22029991', '22029999']) {
+      const post = resolveIndiaScheduleOutcome(code40, 'HSN', '2026-05-01', INDIA_FULL_SCHEDULE_INDEX);
+      expect(post.status).toBe('RESOLVED');
+      expect(post.resolved?.ratePercent).toBe(40);
+    }
+  });
 });

@@ -4,7 +4,7 @@
     "attribution": "HSN/SAC dataset adapted from https://github.com/QuantumByteStudios/gst-hsn-sac-codes (MIT). Rates may lag CBIC notifications — verify before production use.",
     "effectiveFrom": "2017-07-01",
     "generatedAt": "2026-12-08T18:21:05.319Z",
-    "hsnCount": 13160,
+    "hsnCount": 13166,
     "sacCount": 568,
     "hsnSkippedNoRate": 0,
     "sacDefaultRatePercent": 18,
