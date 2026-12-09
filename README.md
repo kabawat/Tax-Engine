@@ -445,9 +445,30 @@ import Tax, {
 npm test                 # vitest
 npm run build            # schedule generate + tsc + shards + obfuscate
 npm run typecheck
+npm run verify:dataset   # validate CBIC notifications, effective dates & dataset SHA-256
+npm run recheck:hsn      # validate all HSN chapter shards & continuity
 npm run manual-test      # examples/manual-test.mjs
-npm run verify           # typecheck + test + build + pack dry-run
+npm run verify           # typecheck + verify:dataset + test + build + pack dry-run
 ```
+
+---
+
+## Official GST Dataset Update, Publishing & Rollback Process
+
+1. **Notification Sources & Effective Dates**
+   - Record statutory amendments from official CBIC Rate Notifications (e.g., `1/2017-CT(R)`, `2/2017-CT(R)`, `11/2017-CT(R)`, `9/2025-CT(R)`, `01/2026-CT(R)`) in `src/countries/IN/schedules/cbic-notifications.json`, updating `"version"` and `"source"`.
+   - Every amendment must split prior periods contiguously: set the old period `effectiveTo` to the day before the amendment date and start the new period at `effectiveFrom` with `effectiveTo: null`.
+   - Preserve ambiguous multi-treatment codes under `variants[]` rather than guessing a single rate, and update conditional rules in `src/countries/IN/schedules/conditional-rules.ts` when statutory thresholds/conditions change.
+2. **Validation Gate**
+   - Regenerate shards and run `npm run verify:dataset`, `npm run recheck:hsn`, and `npm run verify` (`typecheck`, full Vitest CBIC audit & regression suite, shard build, and `npm pack --dry-run` check).
+   - Confirm `datasetSha256`, `hsnCount`, `sacCount`, and zero gaps/overlaps before bumping `package.json`.
+3. **SemVer Versioning & Publishing**
+   - Bump `package.json` (`patch` for rate/description corrections, `minor` for new scheduled notification periods/variants, `major` for breaking API changes).
+   - Run `npm run verify` (`prepublishOnly` validation gate) before publishing with `npm publish --access public`.
+   - Upgrade downstream consumers (e.g. `be/Core`) to the published SemVer release and run Core GST integration tests (`verify-core-code.js` + Jest + MongoDB).
+4. **Rollback Procedure**
+   - Never delete historical periods in `cbic-notifications.json` for past invoices; historical `calculationDate` lookups remain deterministic.
+   - If a dataset release introduces a regression on current transactions: unpublish/deprecate only per npm policy if within window, or immediately release a corrective patch version / revert `be/Core`'s `@kabawat/tax-engine` version constraint to the previous known-good SemVer release (`npm view @kabawat/tax-engine versions` -> pin last stable tag and redeploy).
 
 ---
 
