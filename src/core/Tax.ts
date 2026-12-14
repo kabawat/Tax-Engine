@@ -17,7 +17,8 @@ import type {
 import { UaeTaxProvider } from '../countries/AE/provider.js';
 import type { UaeTaxInput } from '../countries/AE/provider.js';
 import { UsTaxProvider } from '../countries/US/provider.js';
-import type { UsTaxInput } from '../countries/US/provider.js';
+import type { UsTaxConfig, UsTaxInput } from '../countries/US/provider.js';
+import type { UsTaxDocumentInput } from '../countries/US/types.js';
 
 export const SupportedCountry = {
   IN: 'IN',
@@ -37,9 +38,12 @@ export interface TaxConfig {
   readonly serviceFamilyRules?: readonly ServiceFamilyRule[];
   // India: full PoS rule list override
   readonly placeOfSupplyRules?: readonly PlaceOfSupplyRule[];
+  // US: strict production mode & outage policy
+  readonly allowLegacySampleSingleLine?: boolean;
+  readonly outagePolicy?: 'FAIL_CLOSED' | 'APPROVED_CACHED_BUNDLE';
 }
 
-export type TaxCalculateInput = IndiaTaxInput | UaeTaxInput | UsTaxInput;
+export type TaxCalculateInput = IndiaTaxInput | UaeTaxInput | UsTaxInput | UsTaxDocumentInput;
 
 function normalizeCountry(country: string): string {
   return country.trim().toUpperCase();
@@ -97,7 +101,14 @@ function createCalculator(
     return new UaeTaxProvider(discountOnly).createCalculator();
   }
 
-  return new UsTaxProvider(discountOnly).createCalculator();
+  const usConfig: UsTaxConfig = {
+    ...discountOnly,
+    ...(config.allowLegacySampleSingleLine !== undefined
+      ? { allowLegacySampleSingleLine: config.allowLegacySampleSingleLine }
+      : {}),
+    ...(config.outagePolicy !== undefined ? { outagePolicy: config.outagePolicy } : {}),
+  };
+  return new UsTaxProvider(usConfig).createCalculator();
 }
 
 export class Tax {

@@ -12,9 +12,15 @@ import { PricingMode } from '../../models/pricing-mode.js';
 import { InMemoryTaxRuleRegistry } from '../../registry/in-memory-tax-rule.registry.js';
 import { usaRules } from '../../rules/usa/rules.js';
 import type { TaxRule } from '../../models/tax-rule.js';
+import { UsTaxDocumentCalculator } from './calculator.js';
+import { UsTaxOrchestrator, type UsTaxProviderAdapter } from './orchestrator.js';
+import type { UsTaxDocumentInput, UsTaxDocumentOutcome } from './types.js';
 
 export interface UsTaxConfig {
   readonly discountMode?: DiscountMode;
+  readonly allowLegacySampleSingleLine?: boolean;
+  readonly outagePolicy?: 'FAIL_CLOSED' | 'APPROVED_CACHED_BUNDLE';
+  readonly adapter?: UsTaxProviderAdapter;
 }
 
 export interface UsTaxInput {
@@ -34,7 +40,11 @@ export interface UsTaxInput {
   readonly calculationDate: string;
 }
 
-function resolveRules(input: UsTaxInput): readonly TaxRule[] {
+function isDocumentInput(input: UsTaxInput | UsTaxDocumentInput): input is UsTaxDocumentInput {
+  return 'items' in input && Array.isArray(input.items) && 'seller' in input;
+}
+
+function resolveLegacySampleRules(input: UsTaxInput): readonly TaxRule[] {
   const registry = new InMemoryTaxRuleRegistry();
   registry.registerMany(usaRules);
   const jurisdiction =
@@ -59,12 +69,26 @@ function resolveRules(input: UsTaxInput): readonly TaxRule[] {
   });
 }
 
-export class UsTaxCalculator implements CountryTaxCalculator<UsTaxInput> {
+export class UsTaxCalculator
+  implements CountryTaxCalculator<UsTaxInput | UsTaxDocumentInput>
+{
   readonly country = 'US';
+  private readonly documentCalculator = new UsTaxDocumentCalculator();
 
   constructor(private readonly config: UsTaxConfig = {}) {}
 
-  calculate(input: UsTaxInput): TaxOutcome {
+  calculate(input: UsTaxInput | UsTaxDocumentInput): TaxOutcome | UsTaxDocumentOutcome {
+    if (isDocumentInput(input)) {
+      return this.documentCalculator.calculateDocument(input);
+    }
+
+    if (this.config.allowLegacySampleSingleLine === false) {
+      throw new TaxEngineError(
+        'Legacy sample single-line US calculation is disabled in production mode; use UsTaxDocumentInput with an approved rate source.',
+        { code: TaxEngineErrorCode.UNSUPPORTED_CASE },
+      );
+    }
+
     if (input.jurisdiction.country !== undefined && input.jurisdiction.country !== 'US') {
       throw new TaxEngineError('US calculator only accepts US jurisdiction', {
         code: TaxEngineErrorCode.INVALID_INPUT,
@@ -72,7 +96,7 @@ export class UsTaxCalculator implements CountryTaxCalculator<UsTaxInput> {
       });
     }
 
-    const rules = resolveRules(input);
+    const rules = resolveLegacySampleRules(input);
     if (rules.length === 0) {
       throw new TaxEngineError('No US sales-tax rule matched the input', {
         code: TaxEngineErrorCode.NO_RULE_FOUND,
@@ -122,17 +146,28 @@ export class UsTaxCalculator implements CountryTaxCalculator<UsTaxInput> {
       },
       finalAmount: result.finalAmount,
       ...(result.discount !== undefined ? { discount: result.discount } : {}),
-      details: { limitedSupport: true },
+      details: { limitedSupport: true, legacySampleMode: true },
     };
+  }
+
+  calculateDocument(input: UsTaxDocumentInput): UsTaxDocumentOutcome {
+    return this.documentCalculator.calculateDocument(input);
   }
 }
 
-export class UsTaxProvider implements CountryTaxProvider<UsTaxInput> {
+export class UsTaxProvider implements CountryTaxProvider<UsTaxInput | UsTaxDocumentInput> {
   readonly country = 'US';
 
   constructor(private readonly config: UsTaxConfig = {}) {}
 
-  createCalculator(): CountryTaxCalculator<UsTaxInput> {
+  createCalculator(): UsTaxCalculator {
     return new UsTaxCalculator(this.config);
+  }
+
+  createOrchestrator(): UsTaxOrchestrator {
+    return new UsTaxOrchestrator({
+      ...(this.config.adapter ? { primaryAdapter: this.config.adapter } : {}),
+      ...(this.config.outagePolicy ? { outagePolicy: this.config.outagePolicy } : {}),
+    });
   }
 }
