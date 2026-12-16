@@ -271,6 +271,8 @@ export interface UsSourcingResolution {
   readonly isInterstate: boolean;
   readonly originStateCode: string;
   readonly destinationStateCode: string;
+  readonly originAddress: NormalizedUsAddress;
+  readonly destinationAddress: NormalizedUsAddress;
   readonly taxedStateCode: string;
   readonly taxedAddress: NormalizedUsAddress;
   readonly localDistrictAddress: NormalizedUsAddress;

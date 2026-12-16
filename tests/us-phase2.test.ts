@@ -332,6 +332,8 @@ describe('Phase 2 US Tax Engine', () => {
 
     expect(out.sourcing.rule).toBe('DESTINATION');
     expect(out.sourcing.taxedStateCode).toBe('NY');
+    expect(out.sourcing.originAddress.stateCode).toBe('CA');
+    expect(out.sourcing.destinationAddress.stateCode).toBe('NY');
     expect(out.jurisdictions.map((j) => j.jurisdictionLevel)).toEqual([
       'STATE',
       'CITY',
@@ -363,6 +365,8 @@ describe('Phase 2 US Tax Engine', () => {
     );
 
     expect(out.sourcing.rule).toBe('MIXED');
+    expect(out.sourcing.originAddress.zip5).toBe('90001');
+    expect(out.sourcing.destinationAddress.zip5).toBe('94103');
     expect(out.sourcing.taxedAddress.zip5).toBe('90001'); // origin LA
     expect(out.sourcing.localDistrictAddress.zip5).toBe('94103'); // dest SF
     // State 6% + LA County 1.25% + SF District 1.375% = 8.625% -> $8.63
